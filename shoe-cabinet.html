@@ -114,6 +114,10 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 #tvEnds button[aria-pressed=true],#tvBook header button:not(#tvDismiss)[aria-pressed=true]{background:#234b40;color:#fff}
 #tvEnds button[aria-pressed=true]::before{content:'✓'}
 #tvEnds button:disabled{opacity:.45;cursor:default}
+#tvWall.sofa #tvPresets,#tvWall.sofa #tvExtras,#tvWall.sofa header nav .choose,#tvWall.sofa #wallEnd,#tvWall.sofa #arcEnd,#tvWall:not(.sofa) #reverseSofa{display:none}
+#tvEnds #sofaPlan{border-color:#668b7b}
+#tvWall.sofa #sofaPlan::before{content:'←'}
+@media(max-width:400px){#tvEnds button{padding:0 9px}#tvEnds{gap:4px}}
 #tvWall:not(.spatial) .tools{grid-area:2/1/3/2;bottom:4px;right:0;flex-direction:row}
 #tvWall #aisleLink{color:#255e51;background:#fff;border:1px solid #254b3426}
 #tvBook #tvDismiss{margin-left:auto}
@@ -364,7 +368,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
   <div id="roomCorners" class="switcher" role="group" aria-label="鞋柜与餐边柜转角" hidden></div>
   <div id="roomPlans" role="group" aria-label="全屋电视柜方案" hidden></div>
   <div id="tvSpaces" role="group" aria-label="空间视角"><button data-view="5">全屋鸟瞰</button><button data-view="4">户型俯视</button><button data-view="3">客餐全景</button><button id="aisleLink">过道尺寸</button></div>
-  <div id="tvEnds" role="group" aria-label="电视柜两端延伸"><button id="wallEnd" aria-pressed="true">左侧到墙</button><button id="arcEnd" aria-pressed="true">右侧弧形开放格</button></div>
+  <div id="tvEnds" role="group" aria-label="客厅收纳方案"><button id="wallEnd" aria-pressed="true">左侧到墙</button><button id="arcEnd" aria-pressed="true">右侧弧形开放格</button><button id="sofaPlan" aria-pressed="false">沙发吊柜</button><button id="reverseSofa">看电视墙</button></div>
   <div id="tvPresets" class="switcher" role="group" aria-label="两侧储物布局"></div>
   <div id="tvExtras">
    <div id="tvBase" role="group" aria-label="底柜形式"><button aria-pressed="true">悬空</button><button aria-pressed="false">落地</button></div>
@@ -375,6 +379,13 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
  <div class="tools"><button class="pill" id="tvReset" aria-label="恢复当前视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button><button class="pill" id="tvMode" aria-label="切换图片与三维模式"><span>3D</span></button></div>
 </section>
 <div id="endViews" hidden>
+<div data-set="sofaPhotos" data-src="shoe-assets/4e04a95d0eabc282.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/c38e9e8e25fa7a4b.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/967d8a9df64dca50.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/0ca50bbf39ffe153.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/990e1e6ae11cb13b.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/d2a49e5bbeec130a.webp"></div>
+<div data-set="sofaPhotos" data-src="shoe-assets/a37b74835899d035.webp"></div>
 <div data-set="endPhotos" data-src="shoe-assets/2bcd05a238db43e0.webp"></div>
 <div data-set="endPhotos" data-src="shoe-assets/960c6b27f12f6a5e.webp"></div>
 <div data-set="endPhotos" data-src="shoe-assets/8697a75867817a4e.webp"></div>
@@ -420,7 +431,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
  <nav><span id="sheetInfo" role="status"></span><button class="pill" id="single">保存单张</button><button class="pill" id="share" hidden>分享三张</button><button class="pill solid" id="zip">三张打包</button></nav>
 </div>
 <noscript><div class="static"><h2>弧形 R240 · 尺寸图 3 张</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p><details open><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="整体俯视与转角放样" src="shoe-assets/7e440f860c12e612.webp"></details><details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="鞋柜立面与层板" src="shoe-assets/16bd2c0058580ef5.webp"></details><details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="餐边柜立面与层板" src="shoe-assets/f1b26cab609c7a1d.webp"></details></div></noscript>
-<noscript><div class="static tvSheet"><h2>客餐厅俯视与电视墙 · 默认方案</h2><p>双侧玻璃柜 · 悬空底柜 · 无顶柜。长按图片保存。</p><img loading="lazy" decoding="async" alt="过道净宽与餐桌试排" src="shoe-assets/4c6dc31b70e63bbb.webp"><img loading="lazy" decoding="async" alt="电视墙立面与尺寸" src="shoe-assets/a6fa05c4216da9a7.webp"></div></noscript>
+<noscript><div class="static tvSheet"><details><summary>无电视柜 · 沙发吊柜</summary><p>柜底离地 1900 mm，坐面以上净高按模型为 1372 mm。请现场试坐并复核固定与防坠。</p><img loading="lazy" decoding="async" alt="沙发吊柜" src="shoe-assets/4e04a95d0eabc282.webp"><img loading="lazy" decoding="async" alt="仅壁挂电视" src="shoe-assets/c38e9e8e25fa7a4b.webp"></details><h2>客餐厅俯视与电视墙 · 默认方案</h2><p>双侧玻璃柜 · 悬空底柜 · 无顶柜。长按图片保存。</p><img loading="lazy" decoding="async" alt="过道净宽与餐桌试排" src="shoe-assets/4c6dc31b70e63bbb.webp"><img loading="lazy" decoding="async" alt="电视墙立面与尺寸" src="shoe-assets/a6fa05c4216da9a7.webp"></div></noscript>
 <script>/*
 The MIT License
 
@@ -510,14 +521,18 @@ function cubbyOutline(style){
  const {width}=rackLayouts[style];
  return [[width,cubby.back],[1300,cubby.back],...cornerOutline(style).slice(2,-1)];
 }
+const sofaPlan={active:false,reverse:false,bottom:1900,top:2340,depth:260,seat:528,board:18,bays:[558,558,560,558,558],
+ get clearance(){return this.bottom-this.seat}
+};
 const ends={wall:true,arc:true,depth:300,radius:240,trim:50,
+ get aisleDepth(){return !sofaPlan.active&&this.arc?this.depth:0},
  get right(){return this.arc?5500-this.trim:4500},get span(){return this.right-(this.wall?0:300)}
 };
 const diningPlan={center:5250,width:1000,length:1500,seat:500,reserve:0,seatRows:[-500,0,500],
  get gap(){return this.seat+this.reserve},get seatOffset(){return this.width/2+this.seat-200},
  get near(){return 3800-400-this.gap},get far(){return this.near-this.width},
  get left(){return 4700-this.near},get back(){return this.center-6100-this.length/2},
- get passage(){return this.far-this.seat-(ends.arc?ends.depth:0)}
+ get passage(){return this.far-this.seat-ends.aisleDepth}
 };
 function makePickArea(parent,left,right,low,high,front){
  const geometry=new THREE.BoxGeometry(right-left,high-low,1);
@@ -1290,7 +1305,7 @@ function render(now,instant=false){
  for(const chair of nearChairs)chair.position.x=diningPlan.seatOffset+200*chairShift;
  const clearSeats=diningPlan.reserve<410&&(angles[4]||angles[5]||pull||rightPull);
  for(const chair of cabinetChairs)chair.visible=!clearSeats;
- if(wide)$('hint').textContent=clearSeats?'开柜演示 · 柜前一排椅子已移走':`点过道侧椅子试拉 · 椅背至${ends.arc?'弧柜':'墙面'}约 ${diningPlan.passage-Math.round(200*chairShift)} mm`;
+ if(wide)$('hint').textContent=clearSeats?'开柜演示 · 柜前一排椅子已移走':`点过道侧椅子试拉 · 椅背至${ends.aisleDepth?'弧柜':'墙面'}约 ${diningPlan.passage-Math.round(200*chairShift)} mm`;
  hall.visible=wide;base.visible=!wide;
  entryFrame.visible=![2,3,6,7].includes(view);
  worktop.visible=!wall;
@@ -1591,7 +1606,7 @@ function diagram(index){
   part(left,back,width,length,fog);label('六人横桌',across(left+width/2),down(-975),26);label(`${length} × ${width}`,across(left+width/2),down(-770),22,muted);
   horizontal(left,left+width,back,-37);vertical(left+width+500,back,back+length,45);
   horizontal(1300,left,back+length,39,gap);horizontal(left+width,left+width+500,back+length,39,500);
-  label(`椅背至${ends.arc?'弧柜':'墙面'}约 ${diningPlan.passage} mm`,1056,611,22,blue,'right');
+  label(`椅背至${ends.aisleDepth?'弧柜':'墙面'}约 ${diningPlan.passage} mm`,1056,611,22,blue,'right');
   label(`餐柜侧椅后留 ${diningPlan.reserve} mm · 门扇外摆约 409，开柜前移椅`,1056,641,20,amber,'right');
   title('转角台面放样',511,696);
   const detail=footprint(781,737,.49),centerX=detail.across(160),centerY=detail.down(210);
@@ -1826,6 +1841,8 @@ const spacePhotos=albumSources('spacePhotos');
 const dining=diningPlan;
 const focusPhotos=albumSources('focusPhotos');
 const shoePhotos=albumSources('shoePhotos');
+const sofaPhotos=albumSources('sofaPhotos');
+const facingSofa=()=>sofaPlan.active&&!sofaPlan.reverse&&[0,6].includes(option.view);
 const cameraPose={yaw:24,pitch:15,zoom:1,panX:0,panY:0};
 const limit=(value,min,max)=>Math.min(max,Math.max(min,value));
 let model,enabled=false,frame=0,manualImage=false,awaitingSize=false;
@@ -1847,7 +1864,7 @@ function schedule(){
  });
 }
 function restore(){
- const [yaw,pitch]=[[24,15],[0,0],[-13,12],[-69,56],[-90,89.9],[-78,61],[-23,31],[151,42],[136,18],[-5,3],[-9,24],[47,23]][option.view];
+ const [yaw,pitch]=facingSofa()?(house.checked?[164,22]:[163,9]):[[24,15],[0,0],[-13,12],[-69,56],[-90,89.9],[-78,61],[-23,31],[151,42],[136,18],[-5,3],[-9,24],[47,23]][option.view];
  Object.assign(cameraPose,{yaw,pitch,zoom:1,panX:0,panY:0});schedule();
 }
 function television(){
@@ -1910,16 +1927,16 @@ function television(){
  const furniture=group(scene),surround=group(scene),flatFloor=group(scene),room=group(scene),upper=group(furniture),moves=[];
  slab(surround,'#e7e4df',0,5500,0,2350,-100,0);
  slab(flatFloor,'#d9cebc',0,5500,-56,0,-100,1160);shadow(flatFloor,2740,-58,520,7600,1760);
- shadow(scene,2450,0,240,6260,875);
+ shadow(furniture,2450,0,240,6260,875);
  const facades=[group(furniture),group(furniture),group(furniture)];
  for(const [index,tone] of [[1,oak],[2,stone]]){
   const count=index===1?7:3;
   for(let idx=0;idx<count;idx++)slab(facades[index],tone,1050+idx*2700/count,1050+(idx+1)*2700/count-2,420,2350,0,15);
  }
- mesh(furniture,new THREE.PlaneGeometry(2540,1490),shade,2400,1080,16);
- box(furniture,'#272b29',2400,1100,58,1882,1059,74);
- const display=mesh(furniture,new THREE.PlaneGeometry(1860,1037),painting,2400,1100,96);
- box(furniture,brass,2400,575,96,44,3,2);
+ mesh(surround,new THREE.PlaneGeometry(2540,1490),shade,2400,1080,16);
+ box(surround,'#272b29',2400,1100,58,1882,1059,74);
+ const display=mesh(surround,new THREE.PlaneGeometry(1860,1037),painting,2400,1100,96);
+ box(surround,brass,2400,575,96,44,3,2);
  const displayOff=new THREE.MeshBasicMaterial({color:'#233232'});let watching=true;
  display.userData.switch=()=>{watching=!watching;display.material=watching?painting:displayOff};
  function move(node,kind,distance,control={open:opensByDefault(kind)}){
@@ -2178,6 +2195,8 @@ function television(){
  for(let xx=400;xx<8100;xx+=800)box(room,'#c9c3b9',xx,1,1900,5,2,3800);
  for(let zz=400;zz<3800;zz+=800)box(room,'#c9c3b9',4050,1,zz,8100,2,5);
  wall(sofaWall,0,6100,3800,3920,950);
+ const sofaCap=sofaWall.children[1],sofaLight=new THREE.DirectionalLight(0xfffaf5,1.25);
+ sofaLight.position.set(-4,3,-9);scene.add(sofaLight);
  wall(room,5970,6100,3920,4820,1390);
  wall(room,6100,6610,4700,4820,1120);wall(room,7510,8200,4700,4820,1120);
  const entryPartition=group(room),entryReturn=group(entryPartition);
@@ -2205,15 +2224,54 @@ function television(){
  vase(room,-1180,0,380,2.1,white,true);round(room,oak,-800,0,2090,180,460);round(room,white,-800,460,2090,330,35);
  round(room,sage,-720,0,1300,292,395);
  slab(room,'#b6ab96',700,3890,3,15,920,3610);slab(room,'#e7ddcb',752,3838,15,19,972,3558);
- shadow(room,2400,20,3220,3450,1360);
- box(room,fabric,2400,231,3310,2900,422,980);
- box(room,fabric,2400,560,3700,2900,580,200);
- for(const xx of [1030,3770])box(room,fabric,xx,490,3210,160,260,955);
- for(const xx of [1540,2400,3260]){
-  box(room,'#e4d9c8',xx,453,3190,841,150,770);
-  box(room,'#ddd2bf',xx,720,3540,837,400,166).rotation.x=.19;
+ const seating=group(scene),overhead=group(seating,3850,sofaPlan.bottom,3800),backdrop=group(scene);
+ function cushion(tone,xx,yy,zz,width,height,depth,radius){
+  const form=new THREE.BoxGeometry(width,height,depth,10,10,10);
+  const vertices=form.attributes.position,normals=form.attributes.normal;
+  const point=vec(),core=vec(),extent=vec(width/2-radius,height/2-radius,depth/2-radius),lower=extent.clone().negate();
+  for(let index=0;index<vertices.count;index++){
+   point.fromBufferAttribute(vertices,index);core.copy(point).clamp(lower,extent);
+   point.sub(core).normalize();normals.setXYZ(index,point.x,point.y,point.z);
+   point.multiplyScalar(radius).add(core);vertices.setXYZ(index,point.x,point.y,point.z);
+  }
+  return mesh(seating,form,tone,xx,yy,zz);
  }
- for(const xx of [1400,3350])box(room,sage,xx,693,3320,372,360,150).rotation.z=xx===1400?.18:-.18;
+ slab(backdrop,plaster,550,4250,0,2350,3800,3920);
+ slab(backdrop,tile,550,4250,-56,0,2430,3920);
+ shadow(seating,2400,20,3220,3450,1360);
+ box(seating,fabric,2400,199,3320,2900,358,960);
+ box(seating,fabric,2400,560,3700,2900,580,200);
+ for(const xx of [1030,3770])cushion(fabric,xx,490,3260,160,260,880,45);
+ for(const xx of [1540,2400,3260]){
+  cushion('#e4d9c8',xx,sofaPlan.seat-75,3205,841,150,770,44);
+  cushion('#ddd2bf',xx,720,3540,837,400,166,63).rotation.x=.19;
+ }
+ for(const xx of [1400,3350])cushion(sage,xx,693,3320,372,360,150,70).rotation.z=xx===1400?.18:-.18;
+ overhead.rotation.y=Math.PI;
+ mesh(overhead,new THREE.PlaneGeometry(2900,240),glow,1450,-120,1);
+ const {board,depth,bays}=sofaPlan,shelfHeight=sofaPlan.top-sofaPlan.bottom;
+ slab(overhead,white,0,2900,shelfHeight,shelfHeight+10,0,depth);
+ slab(overhead,oak,0,2900,0,shelfHeight,0,board);
+ for(const height of [0,shelfHeight-board])slab(overhead,white,0,2900,height,height+board,board,depth);
+ let edge=0;
+ for(const [index,span] of bays.entries()){
+  slab(overhead,white,edge,edge+board,board,shelfHeight-board,board,depth);
+  const start=edge+board;
+  slab(overhead,light,start,start+span,board,board+32,depth-board,depth);
+  box(overhead,led,start+span/2,shelfHeight-board-2,201,span-18,4,8);
+  mesh(overhead,new THREE.PlaneGeometry(span,330),glow,start+span/2,205,board+1);
+  if(index===0||index===3){
+   box(overhead,index?sage:'#d1b698',start+span/2,board+100,127,362,200,199);
+   box(overhead,'#eee8d9',start+span/2,board+130,228,88,33,3);
+  }else if(index===2){
+   box(overhead,white,start+span/2,board+129,80,368,258,16);
+   mesh(overhead,new THREE.PlaneGeometry(333,222),painting,start+span/2,board+129,89);
+  }else{
+   for(let item=0;item<3;item++)box(overhead,[sage,'#eae0cd','#bb957b'][item],start+span/2,board+30+item*60,130,349-item*25,58,184);
+  }
+  edge=start+span;
+ }
+ slab(overhead,white,edge,edge+board,board,shelfHeight-board,board,depth);
  shadow(room,2400,20,1840,1270,1270);round(room,'#866953',2400,20,1840,263,342);round(room,stone,2400,362,1840,445,45);vase(room,2250,407,1710,.9,white,true);
  const table=group(room,dining.center,0,dining.near-dining.width/2),rearSeats=group(table);
  table.rotation.y=-Math.PI/2;
@@ -2278,6 +2336,7 @@ function television(){
   brush.setTransform(screen.width/width,0,0,screen.height/height,0,0);brush.clearRect(0,0,width,height);
   if(cameraPose.pitch<(option.view>=6?50:32))return;
   const whole=fullHome.visible,labels=[['入户门',7070,340,3440],['主卧门',5910,330,-570],[`净 ${dining.passage} mm`,4980,10,710],['横桌 1500 × 1000',dining.center,780,table.position.z],['客厅',2360,410,1820]];
+  if(sofaPlan.active)labels.push(['沙发吊柜',2400,2350,3660]);
   if(whole)labels.push(['主卧',1800,600,-2020],['次卧',9830,600,-1680],['次卧',9830,600,1290],['厨房',9880,520,3580],['公卫',7220,500,-2140],['主卫',5130,500,-2450],['阳台',-800,600,1810],['生活阳台',12000,610,2150]);
   else labels.push(['餐边柜',5160,2200,3590],['鞋柜',6300,1980,4130],['沙发',2350,628,3270],['电视墙',2370,2250,0],['阳台',-829,340,1610]);
   const placed=[],size=limit(Math.min(width,height)*.029,11,16),boxHeight=size+9;
@@ -2302,12 +2361,18 @@ function television(){
  function render(instant=false){
   if(!width||!height)resize();if(!width||!height)return;
   const wide=house.checked;
-  flatFloor.visible=!wide;room.visible=wide;
+  const sofaFocus=facingSofa();
+  flatFloor.visible=!wide&&!sofaFocus;room.visible=wide;
+  seating.visible=wide||sofaFocus;backdrop.visible=sofaFocus&&!wide;
   fullHome.visible=option.view===4||option.view===5;
   const shoeFocus=option.view===8,entryFocus=option.view===7||shoeFocus,televisionFocus=option.view===6;
   const fromWall=Math.cos(cameraPose.yaw*Math.PI/180)<0&&cameraPose.pitch<67;
-  furniture.visible=surround.visible=!(entryFocus&&fromWall);
-  masterDoor.visible=!(entryFocus&&fromWall);
+  surround.visible=!(entryFocus&&fromWall)&&!(sofaFocus&&(!wide||fromWall));
+  furniture.visible=surround.visible&&!sofaPlan.active;
+  overhead.visible=sofaPlan.active&&(!televisionFocus||fromWall||cameraPose.pitch>66);
+  sofaLight.visible=sofaPlan.active;
+  sofaCap.material=material(sofaPlan.active&&fromWall?plaster:cap);
+  masterDoor.visible=!(entryFocus&&fromWall||sofaFocus&&fromWall);
   sofaWall.visible=!televisionFocus||fromWall||cameraPose.pitch>66;
   hallDoors.visible=!entryFocus||cameraPose.pitch>53;
   showEntryDetail(wide);
@@ -2349,7 +2414,8 @@ function television(){
   const bounds=new THREE.Box2();
   const planBounds=fullHome.visible?[[-1600,-100,1150],[-1600,3920,1150],[-120,-3800,950],[11400,-3100,1150],[12600,-100,1000],[12600,4820,1000]]:[[-1600,-100,1150],[-1600,3920,1150],[4440,-1260,2100],[8220,-1260,2100],[8980,3040,2100],[8220,4820,1680]];
   const points=wide?[...planBounds,[0,-100,2350],[5500,-100,2350],[4500,3800,2350],[6550,4700,2350],[7510,4700,2100],[0,3800,cuts.visible?2350:950]]:[[0,-100,2350],[5500,-100,2350],[0,1160,0],[5500,1160,0],[300,350,2350],[4500,350,2350]];
-  const focalPoints=option.view===11?[[3730,0,2350],[5500,0,2350],[3730,490,2350],[5500,490,2350]]:
+  const focalPoints=sofaFocus?(wide?[[500,3800,2350],[4300,3800,2350],[700,1460,610],[4100,1460,610]]:[[550,3920,2350],[4250,3920,2350],[550,2430,0],[4250,2430,0]]):
+   option.view===11?[[3730,0,2350],[5500,0,2350],[3730,490,2350],[5500,490,2350]]:
    option.view===baseView?[[300,0,640],[4500,0,640],[300,790,640],[4500,790,640]]:
    option.view===equipmentView?[[1940,0,500],[2860,0,500],[1940,790,500],[2860,790,500]]:
    televisionFocus?[[0,-100,2350],[5500,-100,2350],[650,3650,880],[4080,3650,880]]:
@@ -2435,11 +2501,11 @@ function wallSheet(plan=false){
   const horizontal=(first,last,depth,offset,label=last-first)=>dimension(across(first),down(depth),across(last),down(depth),offset,label);
   const vertical=(first,last,offset,label=last-first)=>dimension(across(6100),down(last),across(6100),down(first),offset,label);
   const {seat,near,far,reserve,passage,center,width,length,seatRows}=dining;
-  const start=center-length/2,finish=center+length/2,depth=ends.arc?ends.depth:0;
+  const start=center-length/2,finish=center+length/2,depth=ends.aisleDepth;
   rect(0,0,1300,1500,'#fff',null);rect(0,0,1300,14,ink,null);
   text('客餐厅   /   过道净宽复核',54,65,40,ink,'left');
   text('俯视试排   ·   单位 mm',1246,65,23,accent,'right');
-  text(`电视柜 ${ends.span}   /   ${ends.wall?'左侧到墙':'左留 300'}   /   ${ends.arc?'右弧形开放格':'右留 1000'}   /   椅后留 ${reserve}`,54,121,24,muted,'left',870);
+  text(sofaPlan.active?`无电视柜   /   沙发上方开放吊柜   /   椅后留 ${reserve}`:`电视柜 ${ends.span}   /   ${ends.wall?'左侧到墙':'左留 300'}   /   ${ends.arc?'右弧形开放格':'右留 1000'}   /   椅后留 ${reserve}`,54,121,24,muted,'left',870);
   text(`净 ${passage} mm`,1246,120,37,accent,'right');
   horizontal(0,5500,-1100,-26,'电视墙 5500');
   area(0,0,6100,3800,'#fbfaf7',null);
@@ -2450,12 +2516,17 @@ function wallSheet(plan=false){
   rule(across(5500),down(-100),across(4600),down(-100),warn);
   pen.beginPath();pen.arc(across(5500),down(-100),900*scale,Math.PI,1.5*Math.PI);pen.strokeStyle=warn;pen.setLineDash([6,4]);pen.stroke();pen.setLineDash([]);
   note('主卧门',5800,-710,20,warn);note('900 暂定',5800,-510,18,warn);
-  note(ends.arc?'门套暂留 50':'门旁留空 1000',3640,-835,21,warn);note(ends.arc?'弧板 R240 · 右端深 300':'右端不设延伸柜',3640,-635,20,muted);
-  for(const [first,last] of [[0,300],[300,4500],[4500,5500]])horizontal(first,last,-100,-36);
-  area(300,0,4200,400,oak);note('电视主柜   4200 × 400',2400,200,23);
-  if(ends.wall)area(0,0,300,350,wood);
-  area(start,depth,ends.right>start?ends.right-start:1000,passage,'#cfece0',null);
-  if(ends.arc){
+  if(sofaPlan.active){
+   horizontal(0,2400,-100,-36,'电视中线距左墙 2400');
+   area(1459,0,1882,96,muted);note('85 英寸壁挂电视 · 不设柜体',2400,270,22);
+  }else{
+   note(ends.arc?'门套暂留 50':'门旁留空 1000',3640,-835,21,warn);note(ends.arc?'弧板 R240 · 右端深 300':'右端不设延伸柜',3640,-635,20,muted);
+   for(const [first,last] of [[0,300],[300,4500],[4500,5500]])horizontal(first,last,-100,-36);
+   area(300,0,4200,400,oak);note('电视主柜   4200 × 400',2400,200,23);
+   if(ends.wall)area(0,0,300,350,wood);
+  }
+  area(start,depth,depth?ends.right-start:1000,passage,'#cfece0',null);
+  if(depth){
    const tangent=ends.right-ends.radius;
    pen.beginPath();pen.moveTo(across(4500),down(0));pen.lineTo(across(ends.right),down(0));
    pen.arc(across(tangent),down(depth-ends.radius),ends.radius*scale,0,Math.PI/2);
@@ -2467,6 +2538,7 @@ function wallSheet(plan=false){
   for(const [edge,sign] of [[begin,1],[end,-1]])for(const side of [-1,1])rule(mid,edge,mid+side*6,edge+sign*10,accent);
   rect(mid-54,(begin+end)/2-17,108,34,'#cfece0',null);text(passage,mid,(begin+end)/2,30,accent);
   area(950,2820,2900,980,'#dfded7');note('沙发  2900 × 980',2400,3310);
+  if(sofaPlan.active){area(950,3540,2900,260,oak);note('吊柜投影  2900 × 260  ·  底 +1900',2400,3670,19)}
   pen.beginPath();pen.arc(across(2400),down(1840),445*scale,0,Math.PI*2);pen.fillStyle=fog;pen.fill();pen.strokeStyle=line;pen.stroke();note('茶几',2400,1840);
   horizontal(3850,4500,3000,36,650);
   note('阳台侧',450,1890,20,muted);
@@ -2489,8 +2561,57 @@ function wallSheet(plan=false){
   scheduleTable(1100,['餐柜至椅背','常态通道','椅再拉 200','柜前操作条件'],[0,150,300,450].map(extra=>[
    `${reserve===extra?'当前 · ':''}${extra}`,`${passage+reserve-extra}`,`${passage+reserve-extra-200}`,extra===450?'仅余约 41，仍需确认操作站位':extra?'抽屉约 310、门扇约 409，须移椅':'椅背贴柜，开门和抽屉均须移椅'
   ]),[221,193,222,556],48,54);
-  text('按椅背外缘计算。若桌椅左移进主柜范围，局部按深 400 扣减。沙发端到桌侧横向仅 650，不计作主通道。',54,1388,22,ink,'left',1192);
+  text(sofaPlan.active?'本段从椅背量至电视墙，电视不在该段。沙发上方吊柜不占地；沙发端到桌侧仅 650，不计作主通道。':'按椅背外缘计算。若桌椅左移进主柜范围，局部按深 400 扣减。沙发端到桌侧横向仅 650，不计作主通道。',54,1388,22,ink,'left',1192);
   text('墙净距、踢脚、椅背及坐人拉出量、门套与门把轨迹均需现场复核。此图不含安装误差，不作下料依据。',54,1444,21,warn,'left',1192);
+  return page;
+ }
+ if(sofaPlan.active){
+  const {bottom,top,depth,board,seat,clearance,bays}=sofaPlan;
+  const face=grid(96,832,.228),side=grid(930,832,.228);
+  rect(0,0,1300,1500,'#fff',null);rect(0,0,1300,14,ink,null);
+  text('客厅   /   沙发上方开放吊柜',54,69,40,ink,'left');
+  text('立面与侧剖   ·   单位 mm',1246,69,23,accent,'right');
+  text('对面仅壁挂电视   /   吊柜与沙发同宽居中   /   完成地面 ±0',54,133,25,muted,'left');
+  text(`柜底 +${bottom}`,1246,133,33,accent,'right');rule(54,172,1246,172);
+  text('01   正立面',54,214,24,accent,'left');text('02   坐姿侧剖',870,214,24,accent,'left');
+  face.block(0,0,2900,2350,'#fafaf7',line);
+  face.block(0,bottom,2900,top-bottom,wood);face.block(0,top,2900,10,ink);
+  face.across(0,2900,2350,-39,'总宽 2900');face.high(0,0,2350,-34,'层高 2350');
+  let start=board;
+  for(const span of bays){
+   face.block(start,bottom+board,span,top-bottom-2*board,oak);
+   face.block(start,bottom+board,span,32,wood);face.mark(span,start+span/2,2120,21);
+   start+=span+board;
+  }
+  face.high(2900,bottom,top,36,top-bottom);face.high(2900,0,bottom,36,'柜底 1900');
+  face.block(0,0,2900,378,'#c2b7a8');face.block(0,378,2900,472,'#dfd7c9');
+  for(const left of [160,1020,1880]){face.block(left,seat,860,392,'#e9e1d6');face.block(left,seat-150,860,150,'#fcf7ef')}
+  for(const left of [0,2740])face.block(left,360,160,260,'#b6ad9d');
+  face.mark('五格净宽如上  ·  板厚 18',1450,1680,23,muted);
+  face.mark('坐面至柜底',1450,1350,24,accent);face.mark(`${clearance} mm`,1450,1150,33,accent);
+  side.block(-42,0,42,2350,ink);side.block(0,bottom,depth,top-bottom,oak);
+  side.block(board,bottom+board,depth-board,top-bottom-2*board,fog);
+  side.block(depth-board,bottom+board,board,32,wood);side.across(0,depth,top,-35);
+  side.block(0,0,980,seat,'#e4dacb');side.block(0,seat,305,920-seat,'#c6baa7');
+  side.across(0,980,0,33,'沙发深 980');side.high(980,0,seat,42,seat);
+  side.high(980,seat,bottom,42,clearance);
+  rule(side.at(depth),side.level(bottom),side.at(980),side.level(bottom),accent,[6,5]);
+  rule(side.at(depth),side.level(bottom),side.at(depth),side.level(920),warn,[5,4]);
+  const head=seat+1100;
+  pen.fillStyle=muted;pen.beginPath();pen.arc(side.at(425),side.level(head-120),120*.228,0,Math.PI*2);pen.fill();
+  pen.lineWidth=35;pen.lineCap='round';pen.beginPath();pen.moveTo(side.at(425),side.level(head-310));pen.lineTo(side.at(451),side.level(seat+85));pen.lineTo(side.at(868),side.level(seat+85));pen.strokeStyle=muted;pen.stroke();pen.lineCap='butt';
+  rule(side.at(300),side.level(head),side.at(916),side.level(head),warn,[5,4]);side.mark(`例：余 ${clearance-1100}`,628,1764,20,warn);
+  side.mark('坐姿示意',741,1190,18,muted);
+  text('03   板件与净空核对',54,927,25,accent,'left');text('宽 × 深 × 高   /   非下料图',1246,927,21,muted,'right');
+  scheduleTable(958,['项目','尺寸','说明'],[
+   ['柜体','2900 × 260 × 440','底 +1900，顶 +2340，顶部另留 10 收口至 +2350'],
+   ['板材','厚 18 · 内高 404','背板 18，净深 242；前挡条厚 18、高 32，可用深 224'],
+   ['坐面以上','1900 − 528 = 1372','坐面高 528 为模型值，以实际坐垫受压后高度为准'],
+   ['坐姿举例','1372 − 1100 = 272','假设坐面至头顶 1100，非由身高推算；请本人试坐测量']
+  ],[175,318,699],58,54);
+  text('现场复核：坐直、后仰、起身都要试。身高 1900 时，站立头顶与柜底同高，勿在柜下站立或踩沙发取物。',54,1304,22,warn,'left',1192);
+  text('开放格只放轻软物，设防坠挡条，前沿倒圆。墙体、锚固、满载和防坠措施须由专业人员现场核算。',54,1364,22,ink,'left',1192);
+  rule(54,1410,1246,1410);text('电视中心高 1100 · 无电视柜，电源、信号线、设备位置和检修空间须另行落实。',54,1454,22,muted,'left',1192);
   return page;
  }
  const flap=equipmentSize(false),chart=grid(100,746,.2);
@@ -2565,6 +2686,13 @@ function printTV(plan=true){
  find('tvOne').textContent=plan?'保存俯视图':'保存立面图';
  paper.alt=plan?'客餐厅过道净宽与餐椅尺寸':'电视墙与端柜尺寸';
  sheetName=(plan?`客餐厅俯视-过道${dining.passage}`:'电视立面-双玻璃悬空无顶柜')+`-柜宽${ends.span}.png`;
+ if(sofaPlan.active){
+  sheetName=plan?`无电视柜-过道${dining.passage}.png`:`沙发吊柜-底高${sofaPlan.bottom}-立面与侧剖.png`;
+  if(!plan){
+   paper.alt='沙发吊柜立面与坐姿净高侧剖';find('tvOne').textContent='保存立剖图';
+   find('tvStatus').textContent=`柜底 +${sofaPlan.bottom} · 坐面以上净高 ${sofaPlan.clearance} mm`;
+  }
+ }
  const drawing=wallSheet(plan);
  drawing.toBlob(blob=>{
   drawing.width=drawing.height=1;
@@ -2625,13 +2753,23 @@ const planControls=[
 function sync(prepare=false){
  stage.classList.toggle('rendering',enabled);
  const spatial=house.checked;
+ const sofa=sofaPlan.active,focus=sofa&&(!spatial||option.view===6);
+ stage.classList.toggle('sofa',sofa);
+ find('sofaPlan').setAttribute('aria-pressed',sofa);
+ find('sofaPlan').textContent=sofa?'返回电视柜方案':'沙发吊柜';
+ find('reverseSofa').textContent=sofaPlan.reverse?'看沙发墙':'看电视墙';
+ find('wallTab').textContent=sofa?'吊柜净高':'电视立面';
+ book.setAttribute('aria-label',sofa?'沙发吊柜与过道尺寸图':'电视墙与过道尺寸图');
+ const livingButton=houseViews.find(button=>button.dataset.view==='6');
+ livingButton.lastChild.textContent=sofa?'客厅':'电视柜';
+ livingButton.setAttribute('aria-label',sofa?'定位客厅':'定位电视柜');
  find('tvEnds').hidden=spatial?option.view!==6:[equipmentView,baseView].includes(option.view);
  for(const key of ['wall','arc']){
   const control=find(key+'End');
   control.setAttribute('aria-pressed',ends[key]);
  }
  stage.classList.toggle('spatial',spatial);
- find('roomPlans').hidden=!spatial||option.view!==6;
+ find('roomPlans').hidden=!spatial||option.view!==6||sofa;
  cornerControls.hidden=!spatial||![7,8].includes(option.view);
  if(spatial){
   planControls.forEach(update=>update());
@@ -2639,9 +2777,10 @@ function sync(prepare=false){
  }
  const current=houseViews.find(button=>Number(button.dataset.view)===option.view);
  for(const button of houseViews)button.setAttribute('aria-pressed',button===current);
- stage.querySelector('h1').textContent=spatial?'全屋视角':'客厅电视柜';
- stage.setAttribute('aria-label',spatial?'全屋视角':'客厅电视柜');
- screen.setAttribute('aria-label',spatial?'拖动旋转全屋，双指缩放，点击柜门、抽屉或鞋托开合':'拖动旋转电视墙，点击柜门或抽屉开合');
+ const heading=spatial?'全屋视角':sofa?(sofaPlan.reverse?'壁挂电视':'沙发吊柜'):'客厅电视柜';
+ stage.querySelector('h1').textContent=heading;
+ stage.setAttribute('aria-label',heading);
+ screen.setAttribute('aria-label',focus?'无电视柜方案，拖动旋转，双指缩放':spatial?'拖动旋转全屋，双指缩放，点击柜门、抽屉或鞋托开合':'拖动旋转电视墙，点击柜门或抽屉开合');
  stage.querySelector('.sub').textContent=option.view===8?`鞋柜 1300 × 450 × 2350 mm · ${shapes[housePlan.corner]}转角`:spatial&&option.view!==6?`横桌 1500 × 1000 · 椅后 ${dining.reserve} · 通道 ${dining.passage} mm`:`墙 5500 · 柜宽 ${ends.span} · ${ends.arc?'弧端深 300':'右留 1000'} mm`;
  menu.options[1].disabled=menu.options[2].disabled=menu.options[3].disabled=!enabled;
  find('tvMode').innerHTML=enabled?'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>':'<span>3D</span>';
@@ -2656,13 +2795,16 @@ function sync(prepare=false){
  if(option.view===baseView)stage.querySelector('.sub').textContent='4200 mm 五等分 · 每格 840 mm · 四抽一上翻';
  if(option.view===equipmentView)stage.querySelector('.sub').textContent='左 · 光猫与路由器　右 · 电视电源与理线区';
  const closeup=option.view===6&&(option.floor||option.upper||option.finish!==0);
+ if(focus)stage.querySelector('.sub').textContent=sofaPlan.reverse?'仅壁挂电视 · 无电视柜 · 过道 '+dining.passage+' mm':'五格开放吊柜 · 2900 × 260 × 440 mm';
  if(!enabled&&!prepare&&active()){
-  const focus=closeup?photos[photoKey()]:option.view===6?focusPhotos[option.layout]:option.view===7?focusPhotos[layouts.length+housePlan.corner]:option.view===8?shoePhotos[housePlan.corner]:null;
-  const defaultImage=option.view===equipmentView||option.view===baseView?equipmentPhotos[(option.view===baseView?2:0)+Number(option.floor)]:focus||(spatial?spacePhotos[option.view-3]:photos[photoKey()]);
+  const focusImage=closeup?photos[photoKey()]:option.view===6?focusPhotos[option.layout]:option.view===7?focusPhotos[layouts.length+housePlan.corner]:option.view===8?shoePhotos[housePlan.corner]:null;
+  const defaultImage=option.view===equipmentView||option.view===baseView?equipmentPhotos[(option.view===baseView?2:0)+Number(option.floor)]:focusImage||(spatial?spacePhotos[option.view-3]:photos[photoKey()]);
   const variant=2*Number(ends.wall)+Number(ends.arc);
   const slot=photoKey()===3&&option.view===0?0:photoKey()===3&&option.view===6?1:[3,4,5].includes(option.view)?option.view-1:-1;
-  still.src=slot>=0&&variant!==3?endPhotos[variant*5+slot]:defaultImage;
+  const sofaSlot=option.view===0?Number(sofaPlan.reverse):option.view===6?2+Number(sofaPlan.reverse):option.view+1;
+  still.src=sofa&&option.view<=6?sofaPhotos[sofaSlot]:slot>=0&&variant!==3?endPhotos[variant*5+slot]:defaultImage;
   still.alt=option.view===baseView?'左右各两抽拉出，正中一扇门上翻':option.view===equipmentView?'中间一扇上翻门打开，左侧网络设备，右侧电视插座':spatial?'全屋 · '+current.textContent:fields().join(' · ');
+  if(sofa&&option.view<=6)still.alt=focus?(sofaPlan.reverse?'无柜壁挂电视':'沙发上方五格开放吊柜'):'无电视柜 · '+current.textContent;
  }
  const info=['拖动旋转 · 点柜门、抽屉或屏幕试用','左侧阳台 · 右侧餐厅　|　屏幕中心高 1100 mm','点门板、抽面或对应开口均可开合','沙发贴墙正对电视 · 点门名开合','上方为次卧，下方为阳台 · 门位待复尺','拖动旋转 · 双指缩放 · 点门名开合','客厅 · 电视柜与沙发','餐厅 · 餐边柜与入户区','玄关 · 鞋柜与餐边柜转角 · 点入户门开合'];
  const stillTip=closeup?'电视柜近景 · '+fields().join(' / '):option.view===6?`${fields()[0]}参考图 · 悬空 / 无顶柜 / 暖白墙`:option.view===7||option.view===8?`${current.textContent}参考图 · ${shapes[housePlan.corner]}`:spatial?'默认方案参考图 · '+current.textContent:'图片模式 · '+fields().slice(0,3).join(' · ');
@@ -2676,6 +2818,7 @@ function sync(prepare=false){
  if(!enabled&&spatial&&[3,4,5,7].includes(option.view))find('tvTip').textContent='参考图按椅后 0 mm · 实际试排见过道尺寸';
  if(!enabled&&!find('tvEnds').hidden&&photoKey()!==3)find('tvTip').textContent='此图仅示意主柜 · 点两端选项查看尺寸图';
  if(enabled&&spatial&&[3,4,5].includes(option.view))find('tvTip').textContent=`过道 ${dining.passage} mm · 再拉椅 200 余 ${dining.passage-200} mm`;
+ if(focus)find('tvTip').textContent=sofaPlan.reverse?'电视中心高 1100 mm · 对面沙发上方收纳':`柜底离地 ${sofaPlan.bottom} · 坐面以上净高 ${sofaPlan.clearance} mm`;
  schedule();
 }
 function fallback(){cancelAnimationFrame(frame);frame=0;enabled=false;if([1,2,11].includes(option.view)){option.view=0;restore()}sync()}
@@ -2712,14 +2855,19 @@ homeButton.onclick=()=>{
 for(const key of ['wall','arc'])find(key+'End').onclick=()=>{
  ends[key]=!ends[key];sync();if(!enabled&&photoKey()!==3)printTV(false);
 };
-find('tvPrint').onclick=()=>printTV();
+find('sofaPlan').onclick=()=>{
+ sofaPlan.active=!sofaPlan.active;sofaPlan.reverse=false;
+ option.view=house.checked?6:0;restore();sync();
+};
+find('reverseSofa').onclick=()=>{sofaPlan.reverse=!sofaPlan.reverse;restore();sync()};
+find('tvPrint').onclick=()=>printTV(!sofaPlan.active);
 menu.onchange=()=>{change({view:Number(menu.value)});restore()};
 function switchSpace(){
  if(house.checked&&!cabinetView){
   if(state.view!==7){
    Object.assign(entryControls,{doors:state.doors.slice(),drawer:state.drawer,rightDrawer:state.rightDrawer,tray:state.tray});
   }
-  cabinetView={option,pose:{...cameraPose}};
+  cabinetView={option,pose:{...cameraPose},sofa:sofaPlan.active,reverse:sofaPlan.reverse};
   option=housePlan;
   option.view=5;restore();
  }else if(!house.checked&&cabinetView){
@@ -2727,7 +2875,10 @@ function switchSpace(){
    Object.assign(state,{...entryControls,doors:entryControls.doors.slice()});
    if(state.doors[0]||state.doors[1]||state.tray)state.entry=false;
   }
-  option=cabinetView.option;Object.assign(cameraPose,cabinetView.pose);cabinetView=null;
+  option=cabinetView.option;
+  if(cabinetView.sofa!==sofaPlan.active||cabinetView.reverse!==sofaPlan.reverse){option.view=0;restore()}
+  else Object.assign(cameraPose,cabinetView.pose);
+  cabinetView=null;
  }
  homeButton.setAttribute('aria-pressed',house.checked);
  homeButton.querySelector('span').textContent=house.checked?'返回':'全屋';
@@ -2747,7 +2898,8 @@ document.addEventListener('visibilitychange',()=>{
  if(active())fit();else resize();
 });
 bindGestures(screen,cameraPose,.55,(dx,dy)=>{
- cameraPose.yaw=limit(cameraPose.yaw+dx*.29,house.checked?-270:-89,house.checked?270:89);
+ const center=facingSofa()?180:0;
+ cameraPose.yaw=limit(cameraPose.yaw+dx*.29,house.checked?-270:center-89,house.checked?270:center+89);
  cameraPose.pitch=limit(cameraPose.pitch+dy*.22,house.checked?18:-7,89.9);
 },event=>{
  const box=screen.getBoundingClientRect();model.pick(event.clientX-box.left,event.clientY-box.top);
