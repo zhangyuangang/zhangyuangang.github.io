@@ -259,15 +259,15 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <input id="stillMode0" name="stillMode" type="radio" aria-label="整体效果" checked>
 <input id="stillMode1" name="stillMode" type="radio" aria-label="底柜开合">
 <input id="stillMode2" name="stillMode" type="radio" aria-label="弱电仓">
-<input id="stillLayout0" name="stillLayout" type="radio" aria-label="双玻璃" checked>
+<input id="stillLayout0" name="stillLayout" type="radio" aria-label="双玻璃">
 <input id="stillLayout1" name="stillLayout" type="radio" aria-label="左玻璃">
 <input id="stillLayout2" name="stillLayout" type="radio" aria-label="右玻璃">
 <input id="stillLayout3" name="stillLayout" type="radio" aria-label="铺满柜子">
-<input id="stillLayout4" name="stillLayout" type="radio" aria-label="胡桃围合">
-<input id="stillFloor0" name="stillFloor" type="radio" aria-label="悬空" checked>
-<input id="stillFloor1" name="stillFloor" type="radio" aria-label="落地">
-<input id="stillUpper0" name="stillUpper" type="radio" aria-label="无顶柜" checked>
-<input id="stillUpper1" name="stillUpper" type="radio" aria-label="有顶柜">
+<input id="stillLayout4" name="stillLayout" type="radio" aria-label="胡桃围合" checked>
+<input id="stillFloor0" name="stillFloor" type="radio" aria-label="悬空">
+<input id="stillFloor1" name="stillFloor" type="radio" aria-label="落地" checked>
+<input id="stillUpper0" name="stillUpper" type="radio" aria-label="无顶柜">
+<input id="stillUpper1" name="stillUpper" type="radio" aria-label="有顶柜" checked>
 <input id="stillCorner0" name="stillCorner" type="radio" aria-label="直角">
 <input id="stillCorner1" name="stillCorner" type="radio" aria-label="弧形" checked>
 <input id="stillCorner2" name="stillCorner" type="radio" aria-label="45°斜切">
@@ -428,16 +428,16 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 </section>
 <section id="tvWall" aria-label="客厅电视柜">
  <header>
-  <div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 34V10L20 2l17 8v24l-17 8zm0-24 17 8 17-8M20 18v24M3 22l17 8 17-8"/><path stroke="#b18149" d="m8 19 8 3.8m8 0 8-3.8"/></svg><div><h1>客厅电视柜</h1><div class="sub">85 英寸居中 · 墙 5500 × 2350 · 柜宽 4500 mm</div></div></div>
+  <div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 34V10L20 2l17 8v24l-17 8zm0-24 17 8 17-8M20 18v24M3 22l17 8 17-8"/><path stroke="#b18149" d="m8 19 8 3.8m8 0 8-3.8"/></svg><div><h1>客厅电视柜</h1><div class="sub">柜宽 5450 · 含门深 300 mm · 整组落地</div></div></div>
   <div id="roomFocus" role="group" aria-label="全屋快速定位">
    <button class="pill" data-view="6" aria-label="定位电视柜"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 20h8m-4-3v3"/></svg>电视柜</button>
    <button class="pill" data-view="7" aria-label="定位餐边柜"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 10h18M3 15h18M12 3v7m0 5v6"/></svg>餐边柜</button>
    <button class="pill" data-view="8" aria-label="定位鞋柜"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 9h18M12 3v6M3 16h18M6 19h4m4 0h4"/></svg>鞋柜</button>
   </div>
-  <nav><div class="choose"><span id="tvViewName">整体效果</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg><select id="tvView" aria-label="电视柜视图"><option value="0">整体效果</option><option value="1">正面立视</option><option value="2">柜内结构</option><option value="11">右端近看</option><option value="10">五格开合</option><option value="9">弱电仓</option></select></div>
+  <nav><div class="choose"><span id="tvViewName">整体效果</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg><select id="tvView" aria-label="电视柜视图"><option value="0">整体效果</option><option value="1">正面立视</option><option value="2">柜内结构</option><option value="11">右端近看</option><option value="10">三格开合</option><option value="9">弱电仓</option></select></div>
   <button id="tvPrint" class="pill solid"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h9V3m0 6v3m0 5v4m0-7h9"/></svg>尺寸图</button></nav>
  </header>
- <div id="tvViewport"><img id="tvStill" alt="客厅电视柜 · 双侧玻璃柜、悬空底柜、无吊柜"><canvas id="tvCanvas" aria-label="拖动旋转电视墙，点击柜门或抽屉开合"></canvas></div>
+ <div id="tvViewport"><img id="tvStill" alt="客厅电视柜 · 胡桃围合、落地、有顶柜"><canvas id="tvCanvas" aria-label="拖动旋转电视墙，点击柜门或抽屉开合"></canvas></div>
  <footer>
   <div id="tvTip" role="status">拖动旋转 · 点柜门或抽屉开合</div>
   <div id="roomCorners" class="switcher" role="group" aria-label="鞋柜与餐边柜转角" hidden></div>
@@ -446,8 +446,8 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
   <div id="roomPlans" role="group" aria-label="电视柜方案">
    <div id="tvPresets" class="switcher" role="radiogroup" aria-label="两侧储物布局"></div>
    <div id="tvExtras">
-    <button id="tvBase" role="switch" aria-label="落地安装" aria-checked="false"><span>悬空</span><i></i><span>落地</span></button>
-    <button id="tvUpper" role="switch" aria-label="安装顶柜" aria-checked="false"><span>无顶柜</span><i></i><span>有顶柜</span></button>
+    <button id="tvBase" role="switch" aria-label="落地安装" aria-checked="true"><span>悬空</span><i></i><span>落地</span></button>
+    <button id="tvUpper" role="switch" aria-label="安装顶柜" aria-checked="true"><span>无顶柜</span><i></i><span>有顶柜</span></button>
    </div>
   </div>
   <div id="tvSpaces" role="group" aria-label="空间视角"><button data-view="5">全屋鸟瞰</button><button data-view="4">户型俯视</button><button data-view="3">客餐全景</button><button id="aisleLink">过道尺寸</button></div>
@@ -465,8 +465,8 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 </div>
 <dialog id="tvBook" aria-label="电视墙与过道尺寸图">
  <header><button id="planTab">过道俯视</button><button id="wallTab">电视立面</button><label id="reserveLabel" for="reserve">椅后留缝<select id="reserve" aria-label="餐边柜与椅背间距，单位毫米"><option value="0">0 mm</option><option value="150">150 mm</option><option value="300">300 mm</option><option value="450">450 mm</option></select></label><button id="tvDismiss" aria-label="关闭尺寸图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
- <div id="tvPaper"><img id="tvPage" alt="双侧玻璃柜、悬空底柜、无吊柜的电视墙整面尺寸图"></div>
- <nav><span id="tvStatus" role="status">双侧玻璃 · 悬空 · 无顶柜　｜　点图放大，长按保存</span><button id="tvShare" class="pill" hidden>分享图片</button><button id="tvOne" class="pill solid">保存整墙图</button></nav>
+ <div id="tvPaper"><img id="tvPage" alt="胡桃围合、落地、有顶柜的电视墙整面尺寸图"></div>
+ <nav><span id="tvStatus" role="status">胡桃围合 · 落地 · 有顶柜　｜　点图放大，长按保存</span><button id="tvShare" class="pill" hidden>分享图片</button><button id="tvOne" class="pill solid">保存整墙图</button></nav>
 </dialog>
 <noscript><style>nav,.tools,#hint,canvas{display:none}header{justify-content:center}</style></noscript>
 <main>
@@ -523,7 +523,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 </div>
 <noscript><div class="static"><h2>弧形 R240 · 多层收纳</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p><details open><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="整体俯视与转角放样" src="shoe-assets/3fa81fa1787d2c7a.webp"></details><details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="鞋柜立面与层板" src="shoe-assets/40f87281e327ec31.webp"></details><details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="餐边柜立面与层板" src="shoe-assets/8980d02dda96a488.webp"></details></div></noscript>
 <noscript><div class="static"><h2>弧形 R240 · 三板装饰</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p><details><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="整体俯视与转角放样" src="shoe-assets/3c49917f89a15ba8.webp"></details><details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="鞋柜立面与层板" src="shoe-assets/39cb9362bce9ef8d.webp"></details><details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="餐边柜立面与层板" src="shoe-assets/a9c350f44c8c6d67.webp"></details></div></noscript>
-<noscript><div class="static tvSheet"><details><summary>无电视柜 · 双层沙发吊柜</summary><p>左接餐边柜，右到墙。宽 4500 × 深 400 × 高 840 mm，每层净高 393 mm。柜底离地 1500 mm，按模型坐高 528 mm，坐面到柜底仅 972 mm。后仰可能碰头，需现场放样试坐并复核承重与防坠。</p><img loading="lazy" decoding="async" alt="沙发上方双层通长吊柜" src="shoe-assets/c411b15ce2798d5c.webp"><img loading="lazy" decoding="async" alt="仅壁挂电视" src="shoe-assets/c38e9e8e25fa7a4b.webp"></details><h2>客餐厅俯视与电视墙 · 默认方案</h2><p>双玻璃 · 悬空 · 无顶柜，主卧门侧留空 1000 mm。长按图片保存。</p><img loading="lazy" decoding="async" alt="过道净宽与餐桌试排" src="shoe-assets/29e0f6ecf9a94aeb.webp"><img loading="lazy" decoding="async" alt="电视墙立面与尺寸" src="shoe-assets/f361c2ae80b035e6.webp"></div></noscript>
+<noscript><div class="static tvSheet"><details><summary>无电视柜 · 双层沙发吊柜</summary><p>左接餐边柜，右到墙。宽 4500 × 深 400 × 高 840 mm，每层净高 393 mm。柜底离地 1500 mm，按模型坐高 528 mm，坐面到柜底仅 972 mm。后仰可能碰头，需现场放样试坐并复核承重与防坠。</p><img loading="lazy" decoding="async" alt="沙发上方双层通长吊柜" src="shoe-assets/c411b15ce2798d5c.webp"><img loading="lazy" decoding="async" alt="仅壁挂电视" src="shoe-assets/c38e9e8e25fa7a4b.webp"></details><h2>客餐厅俯视与电视墙 · 默认方案</h2><p>胡桃围合 · 落地 · 有顶柜。柜宽 5450 mm，含门深 300 mm，主卧门套暂留 50 mm。长按图片保存。</p><img loading="lazy" decoding="async" alt="胡桃围合 · 落地 · 有顶柜 · 过道净宽与餐桌试排" src="shoe-assets/fc8cf6a56c0ecda0.webp"><img loading="lazy" decoding="async" alt="胡桃围合 · 落地 · 有顶柜 · 电视墙立面与尺寸" src="shoe-assets/29b6d6742f5a3040.webp"></div></noscript>
 <noscript><div class="static fullSheet"><h2>直角全门 · 鞋柜正面开门</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p>
 <details><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="直角全门 · 整体俯视与转角放样" src="shoe-assets/7a66c58905db7fd0.webp"></details>
 <details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="直角全门 · 鞋柜立面与层板" src="shoe-assets/d078d86e3af6557f.webp"></details>
@@ -664,7 +664,8 @@ const sofaPlan={active:false,reverse:false,width:4500,bottom:1500,top:2340,depth
  get levels(){return [this.board,this.board*2+this.bayHeight]},
  get clearance(){return this.bottom-this.seat}
 };
-const tvChoice={layout:0,floor:false,upper:false,view:0,get corner(){return state.style}};
+const walnutLayout=4;
+const tvChoice={layout:walnutLayout,floor:true,upper:true,view:0,get corner(){return state.style}};
 const tvLayouts=[['双玻璃',true,true],['左玻璃',true,false],['右玻璃',false,true],['铺满柜子',true,true,true],['胡桃围合',true,true,true]];
 const ends={depth:300,radius:240,trim:50,
  get left(){return tvLayouts[tvChoice.layout][1]},
@@ -2116,7 +2117,7 @@ const option=tvChoice,layouts=tvLayouts,widths=Array(5).fill(840);
 const tvDepth=ends.depth,faceBack=tvDepth-20,baseFront=faceBack-2,sideFront=tvDepth-19;
 const drawerDepth=250,drawerBack=faceBack-drawerDepth,drawerTravel=225;
 const fields=()=>[layouts[option.layout][0],option.floor?'落地':'悬空',option.upper?'有顶柜':'无顶柜'];
-const walnutLayout=4,isWalnut=()=>option.layout===walnutLayout;
+const isWalnut=()=>option.layout===walnutLayout;
 const mountSettings=[{floor:false,upper:false},{floor:true,upper:true}];
 const photoKey=()=>option.layout+layouts.length*(Number(option.floor)+2*Number(option.upper));
 const shelfLevels=[821,1214,1607,2001];
@@ -3463,7 +3464,7 @@ find('sofaPlan').onclick=()=>{
  option.view=house.checked?6:0;restore();sync();
 };
 find('reverseSofa').onclick=()=>{sofaPlan.reverse=!sofaPlan.reverse;restore();sync()};
-find('tvPrint').onclick=()=>printTV(!sofaPlan.active);
+find('tvPrint').onclick=()=>printTV(house.checked&&!sofaPlan.active);
 menu.onchange=()=>{change({view:Number(menu.value)});restore()};
 function switchSpace(){
  if(house.checked&&!cabinetView){
