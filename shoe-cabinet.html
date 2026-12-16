@@ -125,7 +125,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 @media(max-width:365px){#tvSpaces button{padding-inline:5px}#tvBook header{gap:3px;padding-inline:5px}#tvBook #reserveLabel{font-size:11px}#reserve{padding:4px 1px}}
 @media(max-height:535px) and (orientation:landscape){#tvWall footer{gap:4px}#tvEnds button{height:27px}}
 #tvTip{font-size:13px;color:#607069;text-align:center}
-#roomPlans{display:flex;flex-direction:column;align-items:center;gap:5px;width:min(100%,495px)}
+#roomPlans{display:flex;flex-direction:column;align-items:center;gap:5px;width:min(100%,600px)}
 #tvPresets{padding:4px;gap:3px;width:100%;border-radius:18px}
 #tvPresets label{min-width:0;flex:1;height:42px;padding:0 4px;gap:6px;font-size:14px}
 #tvPresets svg{width:33px;height:22px;stroke-width:2.5}
@@ -199,6 +199,15 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 #stillMode0:checked~.stillStage .mode:not(.mode0),#stillMode1:checked~.stillStage .mode:not(.mode1),#stillMode2:checked~.stillStage .mode:not(.mode2){display:none}
 #stillLayout0:checked~div [for=stillLayout0],#stillLayout1:checked~div [for=stillLayout1],#stillLayout2:checked~div [for=stillLayout2],#stillLayout3:checked~div [for=stillLayout3]{background:#234b40;color:#fff}
 #stillLayout0:checked~.stillStage .layout:not(.layout0),#stillLayout1:checked~.stillStage .layout:not(.layout1),#stillLayout2:checked~.stillStage .layout:not(.layout2),#stillLayout3:checked~.stillStage .layout:not(.layout3){display:none}
+#stillLayout4:checked~div [for=stillLayout4]{background:#234b40;color:white}
+#stillLayout4:checked~.stillStage .layout:not(.layout4){display:none}
+#stillLayout4:checked~.stillStage .mode2:not(.layout4),#stillRooms [data-set=backPhotos]{display:none}
+@media(max-width:600px){
+ #tvPresets svg{display:none}
+ #tvPresets label{font-size:13px;white-space:nowrap;padding:0}
+ #tvPresets label:nth-last-child(-n+3),#stillRooms .layouts label:nth-last-child(-n+2){flex:1.25}
+}
+@media(max-width:355px){#tvPresets label{font-size:12px}#tvPresets{gap:1px}}
 #stillRooms .stillOptions .stillRow{background:none;gap:0;justify-content:center}
 #stillRooms .stillOptions label{flex:none;color:#61716c;padding:0 5px}
 #stillRooms .stillOptions label:first-child{padding-right:0}
@@ -248,12 +257,13 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <input id="stillSpace7" name="stillSpace" type="radio" aria-label="餐边柜">
 <input id="stillSpace8" name="stillSpace" type="radio" aria-label="鞋柜">
 <input id="stillMode0" name="stillMode" type="radio" aria-label="整体效果" checked>
-<input id="stillMode1" name="stillMode" type="radio" aria-label="五格开合">
+<input id="stillMode1" name="stillMode" type="radio" aria-label="底柜开合">
 <input id="stillMode2" name="stillMode" type="radio" aria-label="弱电仓">
 <input id="stillLayout0" name="stillLayout" type="radio" aria-label="双玻璃" checked>
 <input id="stillLayout1" name="stillLayout" type="radio" aria-label="左玻璃">
 <input id="stillLayout2" name="stillLayout" type="radio" aria-label="右玻璃">
 <input id="stillLayout3" name="stillLayout" type="radio" aria-label="铺满柜子">
+<input id="stillLayout4" name="stillLayout" type="radio" aria-label="胡桃围合">
 <input id="stillFloor0" name="stillFloor" type="radio" aria-label="悬空" checked>
 <input id="stillFloor1" name="stillFloor" type="radio" aria-label="落地">
 <input id="stillUpper0" name="stillUpper" type="radio" aria-label="无顶柜" checked>
@@ -264,29 +274,39 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <input id="stillCorner3" name="stillCorner" type="radio" aria-label="全门">
 <input id="stillStorage" name="stillUse" type="radio" checked><input id="stillDecor" name="stillUse" type="radio">
 <div class="stillRow houseOnly" role="group" aria-label="全屋快速定位"><label for="stillSpace6">电视柜</label><label for="stillSpace7">餐边柜</label><label for="stillSpace8">鞋柜</label></div>
-<div class="stillRow tvOnly" role="group" aria-label="电视柜视图"><label for="stillMode0">整体效果</label><label for="stillMode1">五格开合</label><label for="stillMode2">弱电仓</label></div>
+<div class="stillRow tvOnly" role="group" aria-label="电视柜视图"><label for="stillMode0">整体效果</label><label for="stillMode1">底柜开合</label><label for="stillMode2">弱电仓</label></div>
 <div class="stillStage">
 <div class="plans">
 <div class="stillImage layout layout0 floor floor0 upper upper0" role="img" aria-label="双玻璃 · 悬空 · 无顶柜" data-set="photos" data-src="shoe-assets/2f60bf32ebae6644.webp" style="background-image:url(shoe-assets/2f60bf32ebae6644.webp)"></div>
 <div class="stillImage layout layout1 floor floor0 upper upper0" role="img" aria-label="左玻璃 · 悬空 · 无顶柜" data-set="photos" data-src="shoe-assets/b8ab37b538f9f91f.webp" style="background-image:url(shoe-assets/b8ab37b538f9f91f.webp)"></div>
 <div class="stillImage layout layout2 floor floor0 upper upper0" role="img" aria-label="右玻璃 · 悬空 · 无顶柜" data-set="photos" data-src="shoe-assets/9c7a98aae62692b9.webp" style="background-image:url(shoe-assets/9c7a98aae62692b9.webp)"></div>
 <div class="stillImage layout layout3 floor floor0 upper upper0" role="img" aria-label="铺满柜子 · 悬空 · 无顶柜" data-set="photos" data-src="shoe-assets/a50b93e66550fbf7.webp" style="background-image:url(shoe-assets/a50b93e66550fbf7.webp)"></div>
+<div class="stillImage layout layout4 floor floor0 upper upper0" role="img" aria-label="胡桃围合 · 悬空 · 无顶柜" data-set="photos" data-src="shoe-assets/80e26e4a4cf1e241.webp" style="background-image:url(shoe-assets/80e26e4a4cf1e241.webp)"></div>
+<div class="stillImage layout layout4 floor floor0 upper upper0" role="img" aria-label="胡桃木背板 · 悬空 · 无顶柜" data-set="backPhotos" data-src="shoe-assets/f95d4105feed8e0c.webp" style="background-image:url(shoe-assets/f95d4105feed8e0c.webp)"></div>
 <div class="stillImage layout layout0 floor floor1 upper upper0" role="img" aria-label="双玻璃 · 落地 · 无顶柜" data-set="photos" data-src="shoe-assets/abd9a117e3f97c54.webp" style="background-image:url(shoe-assets/abd9a117e3f97c54.webp)"></div>
 <div class="stillImage layout layout1 floor floor1 upper upper0" role="img" aria-label="左玻璃 · 落地 · 无顶柜" data-set="photos" data-src="shoe-assets/65edd478e970ded8.webp" style="background-image:url(shoe-assets/65edd478e970ded8.webp)"></div>
 <div class="stillImage layout layout2 floor floor1 upper upper0" role="img" aria-label="右玻璃 · 落地 · 无顶柜" data-set="photos" data-src="shoe-assets/5179a274bf2c8028.webp" style="background-image:url(shoe-assets/5179a274bf2c8028.webp)"></div>
 <div class="stillImage layout layout3 floor floor1 upper upper0" role="img" aria-label="铺满柜子 · 落地 · 无顶柜" data-set="photos" data-src="shoe-assets/ce042d99db392e7c.webp" style="background-image:url(shoe-assets/ce042d99db392e7c.webp)"></div>
+<div class="stillImage layout layout4 floor floor1 upper upper0" role="img" aria-label="胡桃围合 · 落地 · 无顶柜" data-set="photos" data-src="shoe-assets/86434a1cf1ec5049.webp" style="background-image:url(shoe-assets/86434a1cf1ec5049.webp)"></div>
+<div class="stillImage layout layout4 floor floor1 upper upper0" role="img" aria-label="胡桃木背板 · 落地 · 无顶柜" data-set="backPhotos" data-src="shoe-assets/c13fe1ba45e5d643.webp" style="background-image:url(shoe-assets/c13fe1ba45e5d643.webp)"></div>
 <div class="stillImage layout layout0 floor floor0 upper upper1" role="img" aria-label="双玻璃 · 悬空 · 有顶柜" data-set="photos" data-src="shoe-assets/831a9edac8a1c49f.webp" style="background-image:url(shoe-assets/831a9edac8a1c49f.webp)"></div>
 <div class="stillImage layout layout1 floor floor0 upper upper1" role="img" aria-label="左玻璃 · 悬空 · 有顶柜" data-set="photos" data-src="shoe-assets/8b026cd4f85cf155.webp" style="background-image:url(shoe-assets/8b026cd4f85cf155.webp)"></div>
 <div class="stillImage layout layout2 floor floor0 upper upper1" role="img" aria-label="右玻璃 · 悬空 · 有顶柜" data-set="photos" data-src="shoe-assets/6b70e5246ac637d9.webp" style="background-image:url(shoe-assets/6b70e5246ac637d9.webp)"></div>
 <div class="stillImage layout layout3 floor floor0 upper upper1" role="img" aria-label="铺满柜子 · 悬空 · 有顶柜" data-set="photos" data-src="shoe-assets/062a777d705fc82f.webp" style="background-image:url(shoe-assets/062a777d705fc82f.webp)"></div>
+<div class="stillImage layout layout4 floor floor0 upper upper1" role="img" aria-label="胡桃围合 · 悬空 · 有顶柜" data-set="photos" data-src="shoe-assets/21dbfc087d8b8ef6.webp" style="background-image:url(shoe-assets/21dbfc087d8b8ef6.webp)"></div>
+<div class="stillImage layout layout4 floor floor0 upper upper1" role="img" aria-label="胡桃木背板 · 悬空 · 有顶柜" data-set="backPhotos" data-src="shoe-assets/a75f5babf084b851.webp" style="background-image:url(shoe-assets/a75f5babf084b851.webp)"></div>
 <div class="stillImage layout layout0 floor floor1 upper upper1" role="img" aria-label="双玻璃 · 落地 · 有顶柜" data-set="photos" data-src="shoe-assets/7ae1baf9b233fc28.webp" style="background-image:url(shoe-assets/7ae1baf9b233fc28.webp)"></div>
 <div class="stillImage layout layout1 floor floor1 upper upper1" role="img" aria-label="左玻璃 · 落地 · 有顶柜" data-set="photos" data-src="shoe-assets/ad3adebd487a29cc.webp" style="background-image:url(shoe-assets/ad3adebd487a29cc.webp)"></div>
 <div class="stillImage layout layout2 floor floor1 upper upper1" role="img" aria-label="右玻璃 · 落地 · 有顶柜" data-set="photos" data-src="shoe-assets/29894b22c4b20c1e.webp" style="background-image:url(shoe-assets/29894b22c4b20c1e.webp)"></div>
 <div class="stillImage layout layout3 floor floor1 upper upper1" role="img" aria-label="铺满柜子 · 落地 · 有顶柜" data-set="photos" data-src="shoe-assets/eb3b01963c578135.webp" style="background-image:url(shoe-assets/eb3b01963c578135.webp)"></div>
+<div class="stillImage layout layout4 floor floor1 upper upper1" role="img" aria-label="胡桃围合 · 落地 · 有顶柜" data-set="photos" data-src="shoe-assets/f234c4c43000b684.webp" style="background-image:url(shoe-assets/f234c4c43000b684.webp)"></div>
+<div class="stillImage layout layout4 floor floor1 upper upper1" role="img" aria-label="胡桃木背板 · 落地 · 有顶柜" data-set="backPhotos" data-src="shoe-assets/77dcbd51e295617f.webp" style="background-image:url(shoe-assets/77dcbd51e295617f.webp)"></div>
 </div>
 <div class="tvOnly">
 <div class="stillImage mode mode2 floor floor0" role="img" aria-label="弱电仓 · 悬空" data-set="equipmentPhotos" data-src="shoe-assets/2e7d0bf46385fc23.webp" style="background-image:url(shoe-assets/2e7d0bf46385fc23.webp)"></div>
 <div class="stillImage mode mode2 floor floor1" role="img" aria-label="弱电仓 · 落地" data-set="equipmentPhotos" data-src="shoe-assets/f7be0031c44a6811.webp" style="background-image:url(shoe-assets/f7be0031c44a6811.webp)"></div>
+<div class="stillImage layout layout4 mode mode2 floor floor0" role="img" aria-label="弱电仓 · 胡桃围合 · 悬空" data-set="equipmentPhotos" data-src="shoe-assets/3a2b04e086ad2441.webp" style="background-image:url(shoe-assets/3a2b04e086ad2441.webp)"></div>
+<div class="stillImage layout layout4 mode mode2 floor floor1" role="img" aria-label="弱电仓 · 胡桃围合 · 落地" data-set="equipmentPhotos" data-src="shoe-assets/7ebb5f582604aef0.webp" style="background-image:url(shoe-assets/7ebb5f582604aef0.webp)"></div>
 <div class="stillImage layout layout0 mode mode1 floor floor0" role="img" aria-label="五格开合 · 双玻璃 · 悬空" data-set="basePhotos" data-src="shoe-assets/caaa78982a20f939.webp" style="background-image:url(shoe-assets/caaa78982a20f939.webp)"></div>
 <div class="stillImage layout layout0 mode mode1 floor floor1" role="img" aria-label="五格开合 · 双玻璃 · 落地" data-set="basePhotos" data-src="shoe-assets/4e0783c137ad9802.webp" style="background-image:url(shoe-assets/4e0783c137ad9802.webp)"></div>
 <div class="stillImage layout layout1 mode mode1 floor floor0" role="img" aria-label="五格开合 · 左玻璃 · 悬空" data-set="basePhotos" data-src="shoe-assets/d92f37f498f8b1c7.webp" style="background-image:url(shoe-assets/d92f37f498f8b1c7.webp)"></div>
@@ -295,6 +315,8 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage layout layout2 mode mode1 floor floor1" role="img" aria-label="五格开合 · 右玻璃 · 落地" data-set="basePhotos" data-src="shoe-assets/b98647f35aeb1ee8.webp" style="background-image:url(shoe-assets/b98647f35aeb1ee8.webp)"></div>
 <div class="stillImage layout layout3 mode mode1 floor floor0" role="img" aria-label="五格开合 · 铺满柜子 · 悬空" data-set="basePhotos" data-src="shoe-assets/679dfc42de2b5d52.webp" style="background-image:url(shoe-assets/679dfc42de2b5d52.webp)"></div>
 <div class="stillImage layout layout3 mode mode1 floor floor1" role="img" aria-label="五格开合 · 铺满柜子 · 落地" data-set="basePhotos" data-src="shoe-assets/93dac156d9aa1ec2.webp" style="background-image:url(shoe-assets/93dac156d9aa1ec2.webp)"></div>
+<div class="stillImage layout layout4 mode mode1 floor floor0" role="img" aria-label="三格开合 · 胡桃围合 · 悬空" data-set="basePhotos" data-src="shoe-assets/318f26e96b0b617b.webp" style="background-image:url(shoe-assets/318f26e96b0b617b.webp)"></div>
+<div class="stillImage layout layout4 mode mode1 floor floor1" role="img" aria-label="三格开合 · 胡桃围合 · 落地" data-set="basePhotos" data-src="shoe-assets/f6c2d2564177b442.webp" style="background-image:url(shoe-assets/f6c2d2564177b442.webp)"></div>
 </div>
 <div class="houseOnly">
 <div class="stillImage space space3 layout layout0 floor floor0 upper upper0" role="img" aria-label="客餐全景 · 双玻璃 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/02d1dd8846b1281e.webp" style="background-image:url(shoe-assets/02d1dd8846b1281e.webp)"></div>
@@ -313,6 +335,10 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage space space4 layout layout3 floor floor0 upper upper0" role="img" aria-label="户型俯视 · 铺满柜子 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/eb67b507199c87ee.webp" style="background-image:url(shoe-assets/eb67b507199c87ee.webp)"></div>
 <div class="stillImage space space5 layout layout3 floor floor0 upper upper0" role="img" aria-label="全屋鸟瞰 · 铺满柜子 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/2c581ab42a7a53ca.webp" style="background-image:url(shoe-assets/2c581ab42a7a53ca.webp)"></div>
 <div class="stillImage space space6 layout layout3 floor floor0 upper upper0" role="img" aria-label="电视柜 · 铺满柜子 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/2c52dffee05afc0e.webp" style="background-image:url(shoe-assets/2c52dffee05afc0e.webp)"></div>
+<div class="stillImage space space3 layout layout4 floor floor0 upper upper0" role="img" aria-label="客餐全景 · 胡桃围合 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/10221cf5def8fa70.webp" style="background-image:url(shoe-assets/10221cf5def8fa70.webp)"></div>
+<div class="stillImage space space4 layout layout4 floor floor0 upper upper0" role="img" aria-label="户型俯视 · 胡桃围合 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/450ea8a295629e7e.webp" style="background-image:url(shoe-assets/450ea8a295629e7e.webp)"></div>
+<div class="stillImage space space5 layout layout4 floor floor0 upper upper0" role="img" aria-label="全屋鸟瞰 · 胡桃围合 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/ee43c95341dc4740.webp" style="background-image:url(shoe-assets/ee43c95341dc4740.webp)"></div>
+<div class="stillImage space space6 layout layout4 floor floor0 upper upper0" role="img" aria-label="电视柜 · 胡桃围合 · 悬空 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/57e9bc14ac147d99.webp" style="background-image:url(shoe-assets/57e9bc14ac147d99.webp)"></div>
 <div class="stillImage space space3 layout layout0 floor floor1 upper upper0" role="img" aria-label="客餐全景 · 双玻璃 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/eb22cff31d010f42.webp" style="background-image:url(shoe-assets/eb22cff31d010f42.webp)"></div>
 <div class="stillImage space space4 layout layout0 floor floor1 upper upper0" role="img" aria-label="户型俯视 · 双玻璃 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/cd7cb443ced2dd92.webp" style="background-image:url(shoe-assets/cd7cb443ced2dd92.webp)"></div>
 <div class="stillImage space space5 layout layout0 floor floor1 upper upper0" role="img" aria-label="全屋鸟瞰 · 双玻璃 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/2c6ce2975130f62c.webp" style="background-image:url(shoe-assets/2c6ce2975130f62c.webp)"></div>
@@ -329,6 +355,10 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage space space4 layout layout3 floor floor1 upper upper0" role="img" aria-label="户型俯视 · 铺满柜子 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/12b98d6641abe3a7.webp" style="background-image:url(shoe-assets/12b98d6641abe3a7.webp)"></div>
 <div class="stillImage space space5 layout layout3 floor floor1 upper upper0" role="img" aria-label="全屋鸟瞰 · 铺满柜子 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/0bdb660e01684475.webp" style="background-image:url(shoe-assets/0bdb660e01684475.webp)"></div>
 <div class="stillImage space space6 layout layout3 floor floor1 upper upper0" role="img" aria-label="电视柜 · 铺满柜子 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/2821510e2e693b9e.webp" style="background-image:url(shoe-assets/2821510e2e693b9e.webp)"></div>
+<div class="stillImage space space3 layout layout4 floor floor1 upper upper0" role="img" aria-label="客餐全景 · 胡桃围合 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/b8687f7f2dd63829.webp" style="background-image:url(shoe-assets/b8687f7f2dd63829.webp)"></div>
+<div class="stillImage space space4 layout layout4 floor floor1 upper upper0" role="img" aria-label="户型俯视 · 胡桃围合 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/f47281b9ac3a232f.webp" style="background-image:url(shoe-assets/f47281b9ac3a232f.webp)"></div>
+<div class="stillImage space space5 layout layout4 floor floor1 upper upper0" role="img" aria-label="全屋鸟瞰 · 胡桃围合 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/465f386009ff1d83.webp" style="background-image:url(shoe-assets/465f386009ff1d83.webp)"></div>
+<div class="stillImage space space6 layout layout4 floor floor1 upper upper0" role="img" aria-label="电视柜 · 胡桃围合 · 落地 · 无顶柜" data-set="spacePhotos" data-src="shoe-assets/7da3dc52e76c923e.webp" style="background-image:url(shoe-assets/7da3dc52e76c923e.webp)"></div>
 <div class="stillImage space space3 layout layout0 floor floor0 upper upper1" role="img" aria-label="客餐全景 · 双玻璃 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/66528922b82f2ee6.webp" style="background-image:url(shoe-assets/66528922b82f2ee6.webp)"></div>
 <div class="stillImage space space4 layout layout0 floor floor0 upper upper1" role="img" aria-label="户型俯视 · 双玻璃 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/0dc92fe5622c7d29.webp" style="background-image:url(shoe-assets/0dc92fe5622c7d29.webp)"></div>
 <div class="stillImage space space5 layout layout0 floor floor0 upper upper1" role="img" aria-label="全屋鸟瞰 · 双玻璃 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/572c061a1e08a382.webp" style="background-image:url(shoe-assets/572c061a1e08a382.webp)"></div>
@@ -345,6 +375,10 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage space space4 layout layout3 floor floor0 upper upper1" role="img" aria-label="户型俯视 · 铺满柜子 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/fd321b9953309247.webp" style="background-image:url(shoe-assets/fd321b9953309247.webp)"></div>
 <div class="stillImage space space5 layout layout3 floor floor0 upper upper1" role="img" aria-label="全屋鸟瞰 · 铺满柜子 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/2c9ab5bc1cb936f8.webp" style="background-image:url(shoe-assets/2c9ab5bc1cb936f8.webp)"></div>
 <div class="stillImage space space6 layout layout3 floor floor0 upper upper1" role="img" aria-label="电视柜 · 铺满柜子 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/79f7bae2fb34dd89.webp" style="background-image:url(shoe-assets/79f7bae2fb34dd89.webp)"></div>
+<div class="stillImage space space3 layout layout4 floor floor0 upper upper1" role="img" aria-label="客餐全景 · 胡桃围合 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/5a41304dbdb1d9d4.webp" style="background-image:url(shoe-assets/5a41304dbdb1d9d4.webp)"></div>
+<div class="stillImage space space4 layout layout4 floor floor0 upper upper1" role="img" aria-label="户型俯视 · 胡桃围合 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/de4806e63c271ae9.webp" style="background-image:url(shoe-assets/de4806e63c271ae9.webp)"></div>
+<div class="stillImage space space5 layout layout4 floor floor0 upper upper1" role="img" aria-label="全屋鸟瞰 · 胡桃围合 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/8e84c68944fe736c.webp" style="background-image:url(shoe-assets/8e84c68944fe736c.webp)"></div>
+<div class="stillImage space space6 layout layout4 floor floor0 upper upper1" role="img" aria-label="电视柜 · 胡桃围合 · 悬空 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/843a911cf176e11c.webp" style="background-image:url(shoe-assets/843a911cf176e11c.webp)"></div>
 <div class="stillImage space space3 layout layout0 floor floor1 upper upper1" role="img" aria-label="客餐全景 · 双玻璃 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/e780f0f5a81d5552.webp" style="background-image:url(shoe-assets/e780f0f5a81d5552.webp)"></div>
 <div class="stillImage space space4 layout layout0 floor floor1 upper upper1" role="img" aria-label="户型俯视 · 双玻璃 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/935fe47d5bf42063.webp" style="background-image:url(shoe-assets/935fe47d5bf42063.webp)"></div>
 <div class="stillImage space space5 layout layout0 floor floor1 upper upper1" role="img" aria-label="全屋鸟瞰 · 双玻璃 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/490da5023cf9526f.webp" style="background-image:url(shoe-assets/490da5023cf9526f.webp)"></div>
@@ -361,6 +395,10 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage space space4 layout layout3 floor floor1 upper upper1" role="img" aria-label="户型俯视 · 铺满柜子 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/13befce854df1769.webp" style="background-image:url(shoe-assets/13befce854df1769.webp)"></div>
 <div class="stillImage space space5 layout layout3 floor floor1 upper upper1" role="img" aria-label="全屋鸟瞰 · 铺满柜子 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/775c87550a559bc9.webp" style="background-image:url(shoe-assets/775c87550a559bc9.webp)"></div>
 <div class="stillImage space space6 layout layout3 floor floor1 upper upper1" role="img" aria-label="电视柜 · 铺满柜子 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/c58605c366d11a82.webp" style="background-image:url(shoe-assets/c58605c366d11a82.webp)"></div>
+<div class="stillImage space space3 layout layout4 floor floor1 upper upper1" role="img" aria-label="客餐全景 · 胡桃围合 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/8c010a404b438209.webp" style="background-image:url(shoe-assets/8c010a404b438209.webp)"></div>
+<div class="stillImage space space4 layout layout4 floor floor1 upper upper1" role="img" aria-label="户型俯视 · 胡桃围合 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/cce6643cbd2d3f4f.webp" style="background-image:url(shoe-assets/cce6643cbd2d3f4f.webp)"></div>
+<div class="stillImage space space5 layout layout4 floor floor1 upper upper1" role="img" aria-label="全屋鸟瞰 · 胡桃围合 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/513a8f04a80bbb5a.webp" style="background-image:url(shoe-assets/513a8f04a80bbb5a.webp)"></div>
+<div class="stillImage space space6 layout layout4 floor floor1 upper upper1" role="img" aria-label="电视柜 · 胡桃围合 · 落地 · 有顶柜" data-set="spacePhotos" data-src="shoe-assets/4d023ce016af23fe.webp" style="background-image:url(shoe-assets/4d023ce016af23fe.webp)"></div>
 <div class="stillImage space space7 corner corner0" role="img" aria-label="餐边柜 · 直角" data-set="diningPhotos" data-src="shoe-assets/30f1b7583741c23d.webp" style="background-image:url(shoe-assets/30f1b7583741c23d.webp)"></div>
 <div class="stillImage space space7 corner corner1" role="img" aria-label="餐边柜 · 弧形" data-set="diningPhotos" data-src="shoe-assets/9dc942331038129e.webp" style="background-image:url(shoe-assets/9dc942331038129e.webp)"></div>
 <div class="stillImage space space7 corner corner2" role="img" aria-label="餐边柜 · 45°斜切" data-set="diningPhotos" data-src="shoe-assets/3601b0543d292230.webp" style="background-image:url(shoe-assets/3601b0543d292230.webp)"></div>
@@ -379,7 +417,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 </div>
 <div class="stillCaption tvOnly">电视柜效果图 · 可切换方案，向下滚动查看尺寸图</div>
 <div class="stillCaption houseOnly"><span class="overview">全屋效果图 · 点上方柜体查看并切换方案</span><span class="lounge">客厅视角 · 可切换电视柜方案</span></div>
-<div class="stillRow overall layouts tvOptions" role="group" aria-label="两侧储物布局"><label for="stillLayout0">双玻璃</label><label for="stillLayout1">左玻璃</label><label for="stillLayout2">右玻璃</label><label for="stillLayout3">铺满柜子</label></div>
+<div class="stillRow overall layouts tvOptions" role="group" aria-label="两侧储物布局"><label for="stillLayout0">双玻璃</label><label for="stillLayout1">左玻璃</label><label for="stillLayout2">右玻璃</label><label for="stillLayout3">铺满柜子</label><label for="stillLayout4">胡桃围合</label></div>
 <div class="stillOptions tvOptions">
 <div class="stillRow " role="group" aria-label="电视柜整组安装方式"><label for="stillFloor0">悬空</label><label for="stillFloor1">落地</label></div>
 <div class="stillRow overall" role="group" aria-label="顶部储物"><label for="stillUpper0">无顶柜</label><label for="stillUpper1">有顶柜</label></div>
@@ -627,7 +665,7 @@ const sofaPlan={active:false,reverse:false,width:4500,bottom:1500,top:2340,depth
  get clearance(){return this.bottom-this.seat}
 };
 const tvChoice={layout:0,floor:false,upper:false,view:0,get corner(){return state.style}};
-const tvLayouts=[['双玻璃',true,true],['左玻璃',true,false],['右玻璃',false,true],['铺满柜子',true,true,true]];
+const tvLayouts=[['双玻璃',true,true],['左玻璃',true,false],['右玻璃',false,true],['铺满柜子',true,true,true],['胡桃围合',true,true,true]];
 const ends={depth:300,radius:240,trim:50,
  get left(){return tvLayouts[tvChoice.layout][1]},
  get start(){return this.left?0:300},
@@ -2078,6 +2116,8 @@ const option=tvChoice,layouts=tvLayouts,widths=Array(5).fill(840);
 const tvDepth=ends.depth,faceBack=tvDepth-20,baseFront=faceBack-2,sideFront=tvDepth-19;
 const drawerDepth=250,drawerBack=faceBack-drawerDepth,drawerTravel=225;
 const fields=()=>[layouts[option.layout][0],option.floor?'落地':'悬空',option.upper?'有顶柜':'无顶柜'];
+const walnutLayout=4,isWalnut=()=>option.layout===walnutLayout;
+const mountSettings=[{floor:false,upper:false},{floor:true,upper:true}];
 const photoKey=()=>option.layout+layouts.length*(Number(option.floor)+2*Number(option.upper));
 const shelfLevels=[821,1214,1607,2001];
 const flapName=()=>option.floor?'下翻门':'上翻门';
@@ -2092,10 +2132,15 @@ function cabinetBays(spans,start){
  });
 }
 const baseBays=cabinetBays(widths,300),upperBays=cabinetBays([675,675,675,675],1050);
-const centerBay=baseBays[2];
+const walnutBays=cabinetBays([1030,840,1030],800);
+const middleBay=bays=>bays[Math.floor(bays.length/2)];
+const walnutUpper=cabinetBays([380,535,535,535,535,380],800);
+const bayEnd=bays=>bays[bays.length-1].left+bays[bays.length-1].span;
+const featureWall={center:2250,height:1250,bottom:632,top:1868,levels:[632,1038,1444,1850]};
 const albumSources=name=>Array.from(document.querySelectorAll(`[data-set="${name}"]`),image=>image.dataset.src);
 const equipmentView=9,baseView=10,equipmentPhotos=albumSources('equipmentPhotos');
 const basePhotos=albumSources('basePhotos');
+const backPhotos=albumSources('backPhotos');
 const opensByDefault=kind=>option.view===2||(kind==='equipment'&&option.view===equipmentView)||(['slide','equipment'].includes(kind)&&option.view===baseView);
 function equipmentSize(floor){
  const low=floor?0:160,shelf=floor?28:178,lower=floor?shelf+2:low-10,upper=floor?378:399;
@@ -2191,12 +2236,16 @@ function television(){
  const furniture=group(scene),surround=group(scene),flatFloor=group(scene),room=group(scene),upper=group(furniture),moves=[];
  const tvBackdrop=slab(surround,'#e7e4df',0,5500,0,2350,-100,0);
  slab(flatFloor,'#d9cebc',0,5500,-56,0,-100,1160);shadow(flatFloor,2740,-58,520,7600,1760);
- mesh(surround,new THREE.PlaneGeometry(2540,1490),shade,2400,1080,16);
- box(surround,'#272b29',2400,1100,58,1882,1059,74);
- const display=mesh(surround,new THREE.PlaneGeometry(1860,1037),painting,2400,1100,96);
- box(surround,brass,2400,575,96,44,3,2);
+ const televisionSet=group(surround),screenShadow=mesh(televisionSet,new THREE.PlaneGeometry(2540,1490),shade,0,-20,16);
+ box(televisionSet,'#272b29',0,0,58,1882,1059,74);
+ const display=mesh(televisionSet,new THREE.PlaneGeometry(1860,1037),painting,0,0,96);
+ box(televisionSet,brass,0,-525,96,44,3,2);
  const displayOff=new THREE.MeshBasicMaterial({color:'#233232'});let watching=true;
- display.userData.switch=()=>{watching=!watching;display.material=watching?painting:displayOff};
+ let showPanel=false;
+ display.userData.switch=()=>{
+  if(isWalnut()&&!sofaPlan.active)showPanel=true;
+  else watching=!watching;
+ };
  function move(node,kind,distance,control={open:opensByDefault(kind)}){
   moves.push({node,kind,distance,control,value:0});
   node.userData.switch=()=>{control.open=!control.open};
@@ -2226,8 +2275,8 @@ function television(){
   }
  }
  const statusLight=new THREE.MeshBasicMaterial({color:'#52ebb8'});
- function equipmentBay(base,floor){
-  const {left,span}=centerBay,{low,shelf,lower,upper,height}=equipmentSize(floor);
+ function equipmentBay(base,floor,{left,span}){
+  const {low,shelf,lower,upper,height}=equipmentSize(floor);
   const center=left+span/2,back='#837764';
   const contents=group(base,center),pivot=group(base,center,floor?lower:upper,tvDepth);
   const panel=group(pivot,0,floor?height:0,0);
@@ -2275,12 +2324,12 @@ function television(){
    box(contents,'#54615d',256,shelf+28,170,252,56,133);
    label('理线区',256,shelf+28,238,143,38);
  }
- const bases=[group(furniture),group(furniture)];
- bases.forEach((base,index)=>{
+ function buildBase(base,index,bays,finish){
+  const startX=bays[0].left,endX=bayEnd(bays),centerBay=middleBay(bays);
   const {low,shelf,lower:bottom,upper:top,boxBottom}=equipmentSize(index);
   shadow(base,2300,0,tvDepth-16,6100,index?140:780);
   const {left,span}=centerBay;
-  for(const [start,end] of [[300,left],[left+span,4500]]){
+  for(const [start,end] of [[startX,left],[left+span,endX]]){
    slab(base,'#837764',start,end,low,402,0,12);
    slab(base,light,start,end,low,shelf,12,baseFront);
    if(index)slab(base,white,start,end,low,shelf,baseFront,tvDepth);
@@ -2288,19 +2337,19 @@ function television(){
   slab(base,light,left,left+span,low,shelf,12,baseFront);
   if(index){
    slab(base,white,left,left+span,low,shelf,baseFront,tvDepth);
-   for(const {inside,end} of baseBays){
+   for(const {inside,end} of bays){
     slab(base,'#77695a',inside,end,top-14,402,faceBack-22,faceBack-20);
     slab(base,'#ae9b85',inside,end,top-14,top-12,faceBack-20,baseFront);
    }
   }
-  slab(base,white,4482,4500,shelf,402,12,baseFront);
-  slab(base,light,300,4500,402,420,0,tvDepth);
-  if(!index){slab(base,led,340,4460,157,160,tvDepth-105,tvDepth-89);mesh(base,new THREE.PlaneGeometry(4150,155),glow,2400,78,3)}
-  for(const bay of baseBays){
+  slab(base,white,endX-18,endX,shelf,402,12,baseFront);
+  slab(base,finish,startX,endX,402,420,0,tvDepth);
+  if(!index){slab(base,led,startX+40,endX-40,157,160,tvDepth-105,tvDepth-89);mesh(base,new THREE.PlaneGeometry(endX-startX-50,155),glow,(endX+startX)/2,78,3)}
+  for(const bay of bays){
    const {left,span:width,inside}=bay;
    slab(base,white,inside-18,inside,shelf,402,12,baseFront);
-   if(left>300)slab(base,'#74685a',left-2,left+2,bottom,top,baseFront,tvDepth-4);
-   if(bay===centerBay){equipmentBay(base,index);continue}
+   if(left>startX)slab(base,'#74685a',left-2,left+2,bottom,top,baseFront,tvDepth-4);
+   if(bay===centerBay){equipmentBay(base,index,bay);continue}
    const drawer=group(base);
    slab(drawer,white,left+2,left+width-2,bottom,top,faceBack,tvDepth);
    for(const edge of [left+3,left+width-3])box(drawer,'#9b9287',edge,(bottom+top)/2,tvDepth,2,top-bottom,.2);
@@ -2310,7 +2359,9 @@ function television(){
    move(drawer,'slide',drawerTravel);
    makePickArea(base,left,left+width,bottom,top,tvDepth).userData.switch=drawer.userData.switch;
   }
- });
+ }
+ const bases=[group(furniture),group(furniture)];
+ bases.forEach((base,index)=>buildBase(base,index,baseBays,light));
  const glass=new THREE.MeshPhongMaterial({color:'#6f5948',transparent:true,opacity:.28,shininess:92,depthWrite:false});
  function leaves(parent,left,bottom,top,glazed=false){
   const control={open:false};
@@ -2402,6 +2453,107 @@ function television(){
   box(flap,white,337.5,-162,0,671,324,20);box(flap,brass,337.5,-317,10,126,6,.2);move(flap,'flap',-Math.PI*.46,control);
   makePickArea(upper,left,left+675,2013,2337,tvDepth).userData.switch=flap.userData.switch;
  }
+ const walnutWall=group(furniture),walnutCrown=group(walnutWall);
+ function walnutGrain(horizontal=false){
+  return art(512,512,brush=>{
+   if(horizontal){brush.translate(512,0);brush.rotate(Math.PI/2)}
+   brush.fillStyle='#825f50';brush.fillRect(0,0,512,512);
+   for(let line=0;line<1100;line++){
+    const start=noise()*530-9;
+    brush.beginPath();brush.lineWidth=noise()*2.6;
+    brush.strokeStyle=line%2?'#26131214':'#eeb68e11';
+    for(let row=0;row<=512;row+=8)brush.lineTo(start+Math.sin(row/93+start/31)*4+noise()*.6,row);
+    brush.stroke();
+   }
+  });
+ }
+ const walnut=walnutGrain(),crossGrain=walnutGrain(true);
+ const tintedGlass=new THREE.MeshPhongMaterial({color:'#27222a',transparent:true,opacity:.54,shininess:100,depthWrite:false});
+ const warmWash=art(256,256,brush=>{
+  const pool=brush.createRadialGradient(128,0,2,128,0,210);
+  pool.addColorStop(0,'#ffebc3b0');pool.addColorStop(.6,'#efb77839');pool.addColorStop(1,'#a8643500');
+  brush.fillStyle=pool;brush.fillRect(0,0,256,256);
+ },true);
+ warmWash.transparent=true;warmWash.depthWrite=false;
+ function wash(parent,left,right,high,height){
+  slab(parent,led,left+20,right-20,high-4,high,204,218);
+  const pool=mesh(parent,new THREE.PlaneGeometry(right-left,height),warmWash,(left+right)/2,high-height/2,14);
+  pool.userData.ignorePick=true;
+ }
+ function walnutFront(parent,left,right,bottom,top,finish,reverse,control){
+  const sign=reverse?-1:1,span=right-left-4,height=top-bottom-4;
+  const pivot=group(parent,reverse?right-2:left+2,bottom+2,tvDepth);
+  if(finish===tintedGlass){
+   for(const edge of [7,span-7])box(pivot,'#302c2b',sign*edge,height/2,-9,14,height,18);
+   for(const level of [7,height-7])box(pivot,'#302c2b',sign*span/2,level,-9,span-28,14,18);
+   box(pivot,finish,sign*span/2,height/2,-5,span-28,height-28,6);
+  }else{
+   box(pivot,finish,sign*span/2,height/2,-9,span,height,18);
+   box(pivot,finish===white?'#bcb7af':'#49352f',sign*(span-1.5),height/2,.1,3,height,.2);
+  }
+  move(pivot,'swing',-sign*Math.PI/2,control);
+  makePickArea(parent,left+2,right-2,bottom+2,top-2,tvDepth).userData.switch=pivot.userData.switch;
+ }
+ function walnutTower(base,low){
+  slab(base,white,0,20,low,2350,0,300);
+  slab(base,white,20,800,2340,2350,0,300);
+  slab(base,walnut,20,800,low,2340,0,12);
+  for(const edge of [20,401,782])slab(base,white,edge,edge+18,low,2340,12,sideFront);
+  for(const level of [low,442,818,1194,1570,1946,2322]){
+   slab(base,crossGrain,38,401,level,level+18,12,sideFront);
+   slab(base,light,419,782,level,level+18,12,sideFront);
+   if(level>low)wash(base,38,401,level,Math.min(358,level-low-18));
+  }
+  const pair={open:false};
+  walnutFront(base,20,410,low,2340,tintedGlass,false,pair);
+  walnutFront(base,410,800,low,2340,white,true,pair);
+ }
+ const walnutBases=bases.map((_,index)=>{
+  const base=group(walnutWall),{low}=equipmentSize(index);
+  buildBase(base,index,walnutBays,crossGrain);
+  walnutTower(base,low);
+  const mirror=group(base,4500);
+  mirror.scale.x=-1;
+  walnutTower(mirror,low);
+  return base;
+ });
+ const {bottom:rail,top:lintel,levels:ledges}=featureWall;
+ slab(walnutWall,white,800,3700,420,rail,0,12);
+ slab(walnutWall,led,816,3684,rail-4,rail,196,212);
+ mesh(walnutWall,new THREE.PlaneGeometry(2900,rail-420),glow,featureWall.center,(rail+420)/2,14);
+ const panel=slab(walnutWall,crossGrain,1180,3320,rail+18,lintel-18,42,60);
+ panel.userData.switch=()=>{showPanel=false};
+ const cable=round(walnutWall,'#2c201b',featureWall.center,970,61,31,3);
+ cable.rotation.x=Math.PI/2;cable.userData.switch=panel.userData.switch;
+ for(const level of [rail,lintel-18])slab(walnutWall,crossGrain,1180,3320,level,level+18,0,tvDepth);
+ for(const [left,right] of [[800,1180],[3320,3700]]){
+  slab(walnutWall,walnut,left,right,rail,lintel,0,12);
+  for(const edge of [left,right-18])slab(walnutWall,walnut,edge,edge+18,rail,lintel,12,tvDepth);
+  for(const level of ledges){
+   slab(walnutWall,crossGrain,left+18,right-18,level,level+18,12,tvDepth);
+   if(level>rail)wash(walnutWall,left+18,right-18,level,388);
+  }
+ }
+ slab(walnutCrown,light,800,3700,lintel,2340,0,12);
+ for(const level of [lintel,2322])slab(walnutCrown,white,800,3700,level,level+18,12,baseFront);
+ slab(walnutCrown,white,800,3700,2340,2350,0,tvDepth);
+ slab(walnutCrown,white,3682,3700,lintel+18,2322,12,baseFront);
+ const crownPairs=Array.from({length:walnutUpper.length/2},()=>({open:false}));
+ for(const [number,{left,span,inside}] of walnutUpper.entries()){
+  slab(walnutCrown,white,inside-18,inside,lintel+18,2322,12,baseFront);
+  const flap=group(walnutCrown,left,2337,tvDepth);
+  box(flap,white,span/2,-233,-10,span-4,466,20);
+  box(flap,'#bdb8b1',3.5,-233,.1,3,466,.2);
+  box(flap,'#c6c1b8',span/2,-465,.1,span-4,2,.2);
+  move(flap,'flap',-Math.PI*.46,crownPairs[Math.floor(number/2)]);
+  makePickArea(walnutCrown,left,left+span,1871,2337,tvDepth).userData.switch=flap.userData.switch;
+ }
+ const walnutEnd=arcEnd.clone();walnutWall.add(walnutEnd);
+ const endBases=arcBases.map(base=>walnutEnd.children[arcEnd.children.indexOf(base)]);
+ walnutEnd.traverse(node=>{
+  if(node.material===oak)node.material=walnut;
+  if(node.material===light)node.material=crossGrain;
+ });
  const fullHome=group(room),returns=group(room),masterDoor=group(room),hallDoors=group(room);
  let detailedEntry,entryStyle;
  function showEntryDetail(show,sideOnly){
@@ -2726,12 +2878,22 @@ function television(){
   showEntryDetail(wide||sofaFocus,!wide);
   returns.visible=!fullHome.visible;
   fridge.visible=!entryFocus&&!televisionFocus;
-  upper.visible=option.upper;
-  arcEnd.visible=ends.arc;
+  const framed=isWalnut()&&!sofaPlan.active;
+  televisionSet.position.set(framed?featureWall.center:2400,framed?featureWall.height:1100,framed?60:0);
+  televisionSet.visible=!framed||!showPanel;
+  display.material=framed||watching?painting:displayOff;
+  screenShadow.scale.set(framed?.84:1,framed?.8:1,1);
+  walnutWall.visible=framed;walnutCrown.visible=option.upper;
+  upper.visible=!framed&&option.upper;
+  arcEnd.visible=!framed&&ends.arc;
   table.position.z=dining.near-dining.width/2;
-  wallEnd.visible=ends.left;
-  sides.forEach((node,index)=>node.visible=layouts[option.layout][index+1]);
-  bases.forEach((base,index)=>base.visible=wallBases[index].visible=arcBases[index].visible=index===+option.floor);
+  wallEnd.visible=!framed&&ends.left;
+  sides.forEach((node,index)=>node.visible=!framed&&layouts[option.layout][index+1]);
+  bases.forEach((base,index)=>{
+   const active=index===Number(option.floor);
+   base.visible=wallBases[index].visible=arcBases[index].visible=!framed&&active;
+   walnutBases[index].visible=endBases[index].visible=framed&&active;
+  });
   const immediate=instant||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const entryMoving=detailedEntry?.visible&&detailedEntry.userData.animateDoors(immediate,entryControls);
   if(entryMoving)schedule();
@@ -2757,10 +2919,11 @@ function television(){
   const bounds=new THREE.Box2();
   const planBounds=fullHome.visible?[[-1600,-100],[-1600,3920],[-120,-3800],[6300,-3800],[11520,-3100],[12600,-100],[12600,4820],[5970,4820]]:[[-1600,-100],[-1600,3920],[4220,-1260],[8220,-1260],[9160,-1150],[9160,4700],[8200,4820],[5970,4820]];
   const points=wide?planBounds.map(([xx,zz])=>[xx,zz,ceiling]):[[0,-100,2350],[5500,-100,2350],[0,1160,0],[5500,1160,0],[300,350,2350],[4500,350,2350]];
+  const bays=framed?walnutBays:baseBays,centerBay=middleBay(bays),equipmentCenter=centerBay.left+centerBay.span/2;
   const focalPoints=sofaFocus?(wide?[[-115,3920,2350],[6100,3920,2350],[0,1460,610],[6100,1460,880]]:[[-115,3920,2350],[6100,3920,2350],[-115,2430,0],[6100,2430,0]]):
    option.view===11?[[3730,0,2350],[5500,0,2350],[3730,490,2350],[5500,490,2350]]:
-   option.view===baseView?[[300,0,640],[4500,0,640],[300,790,640],[4500,790,640]]:
-   option.view===equipmentView?[[1940,0,500],[2860,0,500],[1940,790,500],[2860,790,500]]:
+   option.view===baseView?[bays[0].left,bayEnd(bays)].flatMap(edge=>[[edge,0,640],[edge,790,640]]):
+   option.view===equipmentView?[-460,460].flatMap(delta=>[[equipmentCenter+delta,0,500],[equipmentCenter+delta,790,500]]):
    televisionFocus?[[0,-100,2350],[5500,-100,2350],[650,3650,880],[4080,3650,880]]:
    shoeFocus?[[6100,4700,2350],[6550,4700,2350],[6550,3400,2350],[6100,3400,2350],[7510,4700,2100],[7510,3800,2100],[5750,3030,980]]:
    entryFocus?[[4250,3800,2350],[6550,3800,2350],[6550,4700,2350],[7510,4700,2100],[4280,1500,880],[6100,1500,880]]:points;
@@ -2791,7 +2954,7 @@ function television(){
   }
   if(selected){selected.userData.switch();schedule()}
  }
- function resetDoors(){for(const action of moves)if(action.control!==fridgeControl)action.control.open=opensByDefault(action.kind)}
+ function resetDoors(){showPanel=false;for(const action of moves)if(action.control!==fridgeControl)action.control.open=opensByDefault(action.kind)}
  return {render,resize,pick,resetDoors,renderer};
 }
 const book=find('tvBook'),paper=find('tvPage'),share=find('tvShare');
@@ -2883,9 +3046,12 @@ function wallSheet(plan=false){
    area(1459,0,1882,96,muted);note('85 英寸壁挂电视 · 不设柜体',2400,270,22);
   }else{
    note(ends.arc?'门套暂留 50':'门旁留空 1000',3640,-835,21,warn);note(ends.arc?'弧板 R240 · 右端深 300':'右端不设延伸柜',3640,-635,20,muted);
-   for(const [first,last] of [[0,300],[300,4500],[4500,5500]])horizontal(first,last,-100,-36);
-   area(300,0,4200,tvDepth,oak);note(`电视主柜   4200 × ${tvDepth}`,2400,tvDepth/2,23);
-   if(ends.left)area(0,0,300,tvDepth,wood);
+   const bays=isWalnut()?walnutBays:baseBays,first=bays[0].left,last=bayEnd(bays);
+   const edges=isWalnut()?[0,first,last,4500,5500]:[0,first,last,5500];
+   for(const [index,edge] of edges.slice(0,-1).entries())horizontal(edge,edges[index+1],-100,-36);
+   area(first,0,last-first,tvDepth,oak);note(`电视主柜   ${last-first} × ${tvDepth}`,(last+first)/2,tvDepth/2,23);
+   if(ends.left)area(0,0,first,tvDepth,wood);
+   if(isWalnut())area(last,0,4500-last,tvDepth,wood);
   }
   area(start,depth,depth?ends.right-start:1000,passage,'#cfece0',null);
   if(depth){
@@ -3016,6 +3182,31 @@ function wallSheet(plan=false){
  text('正视  ·  左为阳台侧',1246,137,22,muted,'right');rule(54,174,1246,174);
  block(0,0,5500,2350,'#fbfaf6',line);
  across(0,5500,2350,-68,'墙宽约 5500');high(0,0,2350,-44,'墙高 2350');
+ const framed=isWalnut(),bays=framed?walnutBays:baseBays,baseStart=bays[0].left,baseWidth=bayEnd(bays)-baseStart;
+ if(framed){
+  const edges=[0,800,1180,3320,3700,4500,5500];
+  for(const [index,start] of edges.slice(0,-1).entries())across(start,edges[index+1],2350,-30);
+  for(const [low,top] of [[0,420],[420,632],[632,1868],[1868,2350]])high(5500,low,top,31);
+  const nut='#775747';
+  for(const [trim,glass,door] of [[0,20,410],[4480,4090,3700]]){
+   block(trim,baseLow,20,2350-baseLow,wood);block(glass,baseLow,390,2340-baseLow,ink);
+   block(door,baseLow,390,2340-baseLow,'#f4f0e9');
+   for(const level of [442,818,1194,1570,1946])block(glass+18,level,363,18,line);
+   mark('烟玻',glass+195,1382,20,'white');mark('高门',door+195,1382);
+  }
+  block(800,420,2900,212,soft);mark('灯槽上口 +632  /  台面 +420  /  净 212',2250,526,19,accent);
+  block(800,632,2900,1236,nut);
+  for(const left of [800,3320])for(const bottom of featureWall.levels.slice(0,-1)){
+   block(left+18,bottom+18,344,388,oak);mark('388',left+190,bottom+212,18);
+  }
+  block(1309,720.5,1882,1059,ink);
+  mark('85 英寸 · 1882 × 1059',2250,1460,24,'white');
+  mark('净孔 2140 × 1200',2250,1250,21,'white');mark('屏中 X2250 / +1250',2250,1040,20,'white');
+  if(option.upper){
+   for(const {left,span} of walnutUpper){block(left,1868,span,472,'#f4f0e9');mark(span-4,left+span/2,2104,18)}
+   block(800,2340,2900,10,ink);
+  }else mark('无顶柜 · 留白 482',2250,2110,21,accent);
+ }else{
  for(const [start,end] of [[0,300],[300,1050],[1050,3750],[3750,4500],[4500,5500]])across(start,end,2350,-30);
  for(const [index,start] of [300,3750].entries()){
   if(!layouts[option.layout][index+1]){
@@ -3041,7 +3232,8 @@ function wallSheet(plan=false){
   block(0,baseLow,300,2350-baseLow,oak);block(0,baseLow,300,flap.shelf-baseLow,wood);
   for(const level of [402,...shelfLevels,2322])block(38,level,244,18,wood);
  }
- block(300,baseLow,4200,flap.shelf-baseLow,wood);
+ }
+ block(baseStart,baseLow,baseWidth,flap.shelf-baseLow,wood);
  if(ends.arc){
   block(4500,baseLow,950,2340-baseLow,oak);block(4930,flap.shelf,18,2340-flap.shelf,wood);
   block(4500,baseLow,950,flap.shelf-baseLow,wood);
@@ -3049,6 +3241,7 @@ function wallSheet(plan=false){
   mark('弧形格',5200,1420,19,ink,86);mark('深 300',5200,1010,19,ink,86);
   mark('R240',5200,620,20,ink,86);mark('宽 950',4715,1420,19,ink,76);
  }else{mark('卧室门侧',5120,1300,21,muted);mark('留白约 1000',5120,1140,20,muted)}
+ if(!framed){
  block(1459,570.5,1882,1059,ink);
  mark('85 英寸',2400,1360,29,'#fff');mark('约 1882 × 1059',2400,1110,24,'#fff');mark('屏幕中心 +1100',2400,865,22,'#d7ece6');
  across(1459,3341,1629.5,-30,'屏宽约 1882');
@@ -3059,16 +3252,24 @@ function wallSheet(plan=false){
   }
   mark('顶柜 宽 2700 × 高 330 × 深 300 · 四扇上翻门 671 × 324 × 20',2400,1905,19,accent,520);
  }else mark('无顶柜   ·   电视与 B3 同轴',2400,2120,23,accent);
- for(const [number,bay] of baseBays.entries()){
-  const center=bay===centerBay;
+ }
+ for(const [number,bay] of bays.entries()){
+  const center=bay===middleBay(bays);
   block(bay.left+2,flap.lower,bay.span-4,flap.height,center?soft:oak);
   block(bay.left+2,option.floor?flap.upper:flap.lower,bay.span-4,option.floor?24:10,accent,null);
   mark(`B${number+1}  ${center?flapName():'抽屉'}`,bay.left+bay.span/2,(flap.lower+flap.upper)/2,20,center?accent:ink);
   across(bay.left,bay.left+bay.span,0,28,bay.span);
  }
- block(300,402,4200,18,wood);across(ends.start,ends.right,0,68,`总宽 ${ends.width}  ·  主柜 4200 五等分`);
+ block(baseStart,402,baseWidth,18,wood);across(ends.start,ends.right,0,68,`总宽 ${ends.width}  ·  ${framed?'底柜 2900 两抽一翻门':'主柜 4200 五等分'}`);
  text('01   柜体与层板',54,874,26,accent,'left');text('净高自下而上  /  板件按宽 × 深 × 厚',1246,874,22,muted,'right');
- scheduleTable(906,['部位','外形或净空','板件、门扇与定位'],[
+ scheduleTable(906,['部位','外形或净空','板件、门扇与定位'],framed?[
+  ['左右高柜',`单侧宽 800 含收口 20，底 +${baseLow}`,`外烟玻、内白门，各 386 × ${2336-baseLow}；层板 363 × 269 × 18`],
+  ['双侧灯格','单列 380 宽，净 344 × 388','层板 344 × 288 × 18；板底 +632 / 1038 / 1444 / 1850'],
+  ['高柜内格','单列净宽 363，每列 5 块层板','板底 +442 / 818 / 1194 / 1570 / 1946；两侧镜像安装'],
+  option.upper?['白色顶柜','2900 × 472 × 300，顶封 10','底 +1868，六扇上翻门高 466、厚 20；图中数字为门宽']:['顶端留白','无顶柜 · 留白高 482','围合柜顶 +1868；上部固定及独立支撑须现场核算'],
+  ['B1 / B3 两抽',`抽面 1026 × ${flap.height} × 20`,`抽盒 984 × ${boxHeight} × 250；拉出约 225；两抽及中门均${pullName()}`],
+  ['B2 设备仓',`${flapName()} 836 × ${flap.height} × 20`,`与电视同轴 X2250；净 822 × ${clearHeight} × 266；孔位按实机定`]
+ ]:[
   [!ends.left?'右高柜':layouts[option.layout][2]?'左右高柜':'左高柜','单柜 750 宽 × 1920 高 × 300 深','底 +420，顶 +2340，收口 10；内净宽 714，内深 269'],
   ['展示层板','每柜 4 块 714 × 261 × 18','板底 +821 / 1214 / 1607 / 2001；顶底板 714 × 269 × 18'],
   ['对开门','每柜 3 对 · 单扇宽 362','下门高 406，中门高 1176，上门高 326；板厚 / 框宽 18'],
@@ -3077,8 +3278,8 @@ function wallSheet(plan=false){
   ['B3 设备仓',`${flapName()} 836 × ${flap.height} × 20`,`净 822 × ${clearHeight} × ${baseFront-12}；四抽及中门均${pullName()}${option.floor?'，槽高 24':''}`]
  ],[176,384,632],49,54);
  text('02   端柜与复核',54,1290,26,accent,'left');
- text(`全组含门深 ${tvDepth}。${ends.left?'左宽 300（收口 20，层板 244 × 288 × 18）':'左端留空 300，不设开放柜'}；${ends.arc?'右宽 950，R240，门套留 50':'右端留空 1000'}。各段底 +${baseLow}，底板上沿 +${flap.shelf}。`,55,1336,23,ink,'left',1190);
- text('B3 左放光猫、路由器，右留电视电源。背板检修口两处 300 × 116；核实设备含插头深度、散热及短轨安装空间。',55,1382,22,ink,'left',1190);
+ text(framed?'含门深 300，右端 950、R240，门套暂留 50。背板厚 18，后留 42；孔位按实机复核，挂架独立承重。':`全组含门深 ${tvDepth}。${ends.left?'左宽 300（收口 20，层板 244 × 288 × 18）':'左端留空 300，不设开放柜'}；${ends.arc?'右宽 950，R240，门套留 50':'右端留空 1000'}。各段底 +${baseLow}，底板上沿 +${flap.shelf}。`,55,1336,23,ink,'left',1190);
+ text(framed?'B2 左放光猫、路由器，右留电视电源。两处检修口 300 × 116；复核插头、散热及宽抽短轨承重与防偏摆。':'B3 左放光猫、路由器，右留电视电源。背板检修口两处 300 × 116；核实设备含插头深度、散热及短轨安装空间。',55,1382,22,ink,'left',1190);
  rule(54,1422,1246,1422);text('施工沟通用，非下料图。高柜独立承重；复核墙体、防倾覆、翻门限位及拉手净空。',650,1458,23,warn,'center',1190);
  return page;
 }
@@ -3146,8 +3347,13 @@ const layoutRadios=layouts.map(([name,left,right,arc],index)=>{
  const input=document.createElement('input'),label=document.createElement('label');
  input.type='radio';input.name='tvLayout';input.value=String(index);
  label.htmlFor=input.id='tvLayout'+index;
- label.innerHTML=layoutIcon(left,right,arc)+name;
- input.onchange=()=>change({layout:index});
+ const framed=index===walnutLayout;
+ label.innerHTML=(framed?'<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 2h56v26H2Z M11 2v26 M11 8h47 M11 22h47 M18 8v14 M42 8v14 M49 8v14"/></svg>':layoutIcon(left,right,arc))+name;
+ input.onchange=()=>{
+  if(framed===isWalnut())return change({layout:index});
+  mountSettings[Number(isWalnut())]={floor:option.floor,upper:option.upper};
+  change({layout:index,...mountSettings[Number(framed)]});
+ };
  find('tvPresets').append(input,label);
  return input;
 });
@@ -3186,17 +3392,25 @@ function sync(prepare=false){
  layoutRadios[option.layout].checked=true;
  find('tvBase').setAttribute('aria-checked',option.floor);
  find('tvUpper').setAttribute('aria-checked',option.upper);
+ menu.querySelector('[value="10"]').textContent=isWalnut()?'三格开合':'五格开合';
  if(!spatial){menu.value=String(option.view);find('tvViewName').textContent=menu.selectedOptions[0].text}
- if(option.view===baseView)stage.querySelector('.sub').textContent=`4200 mm 五等分 · 每格 840 mm · 四抽一${flapName()}`;
+ if(option.view===baseView)stage.querySelector('.sub').textContent=isWalnut()?'底柜 2900 mm · 1030 抽屉 / 840 翻门 / 1030 抽屉':`4200 mm 五等分 · 每格 840 mm · 四抽一${flapName()}`;
  if(option.view===equipmentView)stage.querySelector('.sub').textContent='左 · 光猫与路由器　右 · 电视电源与理线区';
  if(focus)stage.querySelector('.sub').textContent=sofaPlan.reverse?'仅壁挂电视 · 无电视柜 · 过道 '+dining.passage+' mm':`双层通长 · ${sofaPlan.width} × ${sofaPlan.depth} × ${sofaPlan.height} mm`;
  if(!enabled&&!prepare&&active()){
   const detail=option.view===7?diningPhotos[cornerKey()]:option.view===8?shoePhotos[cornerKey()]:null;
-  const closeup=option.view===baseView?basePhotos[option.layout*2+Number(option.floor)]:option.view===equipmentView?equipmentPhotos[Number(option.floor)]:null;
+  const closeup=option.view===baseView?basePhotos[option.layout*2+Number(option.floor)]:option.view===equipmentView?equipmentPhotos[Number(option.floor)+(isWalnut()?2:0)]:null;
   const defaultImage=closeup||detail||(spatial?spacePhotos[photoKey()*4+option.view-3]:photos[photoKey()]);
   const sofaSlot=option.view===0?Number(sofaPlan.reverse):option.view===6?2+Number(sofaPlan.reverse):option.view+1;
   still.src=sofa&&option.view<=6?sofaPhotos[sofaSlot]:defaultImage;
-  still.alt=option.view===baseView?`左右各两抽拉出，正中${flapName()}打开`:option.view===equipmentView?`中间${flapName()}打开，左侧网络设备，右侧电视插座`:spatial?'全屋 · '+current.textContent:fields().join(' · ');
+  const backing=!sofa&&isWalnut()&&option.view===0?backPhotos[Number(option.floor)+2*Number(option.upper)]:null;
+  still.style.cursor=backing?'pointer':'';
+  still.onclick=backing?()=>{
+   const reveal=still.getAttribute('src')!==backing;
+   still.src=reveal?backing:defaultImage;
+   still.alt=fields().join(' · ')+(reveal?' · 背板':'');
+  }:null;
+  still.alt=option.view===baseView?`左右各${isWalnut()?'一':'两'}抽拉出，正中${flapName()}打开`:option.view===equipmentView?`中间${flapName()}打开，左侧网络设备，右侧电视插座`:spatial?'全屋 · '+current.textContent:fields().join(' · ');
   if(sofa&&option.view<=6)still.alt=focus?(sofaPlan.reverse?'无柜壁挂电视':`沙发吊柜 ${sofaPlan.width} · ${sofaPlan.title}`):'无电视柜 · '+current.textContent;
  }
  const info=['拖动旋转 · 点柜门、抽屉或屏幕试用','左侧阳台 · 右侧餐厅　|　屏幕中心高 1100 mm','点门板、抽面或对应开口均可开合','沙发贴墙正对电视 · 点门名开合','上方为次卧，下方为阳台 · 门位待复尺','拖动旋转 · 双指缩放 · 点门名开合','客厅 · 电视柜与沙发','餐厅 · 餐边柜与入户区','玄关 · 鞋柜与餐边柜转角 · 点入户门开合'];
@@ -3207,8 +3421,10 @@ function sync(prepare=false){
  info[11]=ends.arc?'右端宽 950 · 深 300 · R240 · 门套暂留 50 mm':'主卧门侧留空 1000 mm';
  info[0]=info[1]=info[2];
  info[0]=`拖动旋转 · 点门板或抽屉开合 · ${pullName()}`;
- find('tvTip').textContent=option.view===baseView?`四个抽屉与中间${flapName()} · ${pullName()}`:option.view===equipmentView?`${enabled?'点门板或设备开合':'弱电仓开启示意'} · ${flapName()} · ${pullName()}`:enabled?info[option.view]:stillTip;
+ if(isWalnut())info[0]=info[1]=info[6]='点电视或背板切换安装效果 · 点柜门、抽屉开合';
+ find('tvTip').textContent=option.view===baseView?`${isWalnut()?'两个':'四个'}抽屉与中间${flapName()} · ${pullName()}`:option.view===equipmentView?`${enabled?'点门板或设备开合':'弱电仓开启示意'} · ${flapName()} · ${pullName()}`:enabled?info[option.view]:stillTip;
  if(!enabled&&spatial&&[3,4,5].includes(option.view))find('tvTip').textContent='全景图为弧形收纳示意 · 点餐边柜或鞋柜看所选方案';
+ if(!enabled&&!sofa&&isWalnut()&&option.view===0)find('tvTip').textContent='图片模式 · 轻点图片切换电视与胡桃木背板';
  if(enabled&&spatial&&[3,4,5].includes(option.view))find('tvTip').textContent=`过道 ${dining.passage} mm · 再拉椅 200 余 ${dining.passage-200} mm`;
  find('tvTip').toggleAttribute('data-risk',facingSofa());
  if(focus)find('tvTip').textContent=sofaPlan.reverse?'电视中心高 1100 mm · 对面沙发上方收纳':`底高 ${sofaPlan.bottom} · 坐面以上 ${sofaPlan.clearance} mm · 后仰注意碰头`;
@@ -3227,7 +3443,7 @@ function activate(){
  }catch(error){fallback();console.warn('电视柜已切换图片模式',error)}
 }
 function change(values){
- if(([equipmentView,11].includes(option.view)&&('layout' in values||'upper' in values))||(option.view===baseView&&'upper' in values)){
+ if(([equipmentView,11].includes(option.view)&&('layout' in values||'upper' in values))||(option.view===baseView&&'upper' in values&&!('layout' in values))){
   option.view=0;restore();
  }
  Object.assign(option,values);model?.resetDoors();sync();
