@@ -219,9 +219,21 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
  .cornerUse svg{height:17px;width:17px}
  #storageMode:checked~footer [for=storageMode],#decorMode:checked~footer [for=decorMode],.cornerUse button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #243e371a;color:#193f34}
  #storageMode:focus-visible~footer [for=storageMode],#decorMode:focus-visible~footer [for=decorMode]{outline:2px solid #997246}
- #decorMode:checked~#stage .album img:first-child{display:none}
+ #decorMode:checked~#stage .album:not(.a3) img:first-child{display:none}
  #decorMode:checked~#stage .album .decorCover{display:block}
- #stillDecor:checked~.stillStage .corner:not(.flowers),#stillStorage:checked~.stillStage .flowers{display:none}
+ #stillDecor:checked~.stillStage .corner:not(.flowers,.corner3),#stillStorage:checked~.stillStage .flowers{display:none}
+ #s3:checked~#stage .a3{display:block}
+ #s3:checked~footer [for=s3],#stillCorner3:checked~div [for=stillCorner3]{background:#244d41;color:white}
+ #s3:focus-visible~footer [for=s3]{outline:2px solid #b99259}
+ main:has(#s3:checked)~noscript .static:not(.fullSheet,.tvSheet),main:has(#s3:not(:checked))~noscript .fullSheet{display:none}
+ #s3:checked~footer .cornerUse,#stillCorner3:checked~.stillStage .corner:not(.corner3),#stillCorner3:checked~.corners[aria-label="转角用途"]{display:none}
+ @media(max-width:740px),(max-height:535px) and (orientation:landscape){
+  main .switcher,#roomCorners{width:min(100%,410px)}
+  main .switcher label,#roomCorners button{flex:1;min-width:0;gap:4px;padding:0 2px;font-size:13px;white-space:nowrap}
+  main .switcher label[for=s2],#roomCorners button:nth-child(3){flex:1.32}
+  main .switcher svg,#roomCorners svg{width:20px;height:20px}
+ }
+ @media(max-width:375px),(max-height:535px) and (orientation:landscape){main .switcher svg,#roomCorners svg{display:none}}
  #stillDecor:checked~div [for=stillDecor],#stillStorage:checked~div [for=stillStorage]{background:#234b40;color:white}
  main footer{gap:9px}
  main>.tools{grid-area:2/1/3/2;right:0;bottom:8px;flex-direction:row}
@@ -249,6 +261,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <input id="stillCorner0" name="stillCorner" type="radio" aria-label="直角">
 <input id="stillCorner1" name="stillCorner" type="radio" aria-label="弧形" checked>
 <input id="stillCorner2" name="stillCorner" type="radio" aria-label="45°斜切">
+<input id="stillCorner3" name="stillCorner" type="radio" aria-label="全门">
 <input id="stillStorage" name="stillUse" type="radio" checked><input id="stillDecor" name="stillUse" type="radio">
 <div class="stillRow houseOnly" role="group" aria-label="全屋快速定位"><label for="stillSpace6">电视柜</label><label for="stillSpace7">餐边柜</label><label for="stillSpace8">鞋柜</label></div>
 <div class="stillRow tvOnly" role="group" aria-label="电视柜视图"><label for="stillMode0">整体效果</label><label for="stillMode1">五格开合</label><label for="stillMode2">弱电仓</label></div>
@@ -354,12 +367,14 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillImage space space7 flowers corner corner0" role="img" aria-label="餐边柜 · 直角 · 三板装饰" data-set="diningPhotos" data-src="shoe-assets/e10752c61257cef0.webp" style="background-image:url(shoe-assets/e10752c61257cef0.webp)"></div>
 <div class="stillImage space space7 flowers corner corner1" role="img" aria-label="餐边柜 · 弧形 · 三板装饰" data-set="diningPhotos" data-src="shoe-assets/0c0932cbd0a26b06.webp" style="background-image:url(shoe-assets/0c0932cbd0a26b06.webp)"></div>
 <div class="stillImage space space7 flowers corner corner2" role="img" aria-label="餐边柜 · 45°斜切 · 三板装饰" data-set="diningPhotos" data-src="shoe-assets/ea943ff212777fae.webp" style="background-image:url(shoe-assets/ea943ff212777fae.webp)"></div>
+<div class="stillImage space space7 corner corner3" role="img" aria-label="餐边柜 · 直角全门" data-set="diningPhotos" data-src="shoe-assets/37513cafccc4903e.webp" style="background-image:url(shoe-assets/37513cafccc4903e.webp)"></div>
 <div class="stillImage space space8 corner corner0" role="img" aria-label="鞋柜 · 直角" data-set="shoePhotos" data-src="shoe-assets/249d9e468ce3f382.webp" style="background-image:url(shoe-assets/249d9e468ce3f382.webp)"></div>
 <div class="stillImage space space8 corner corner1" role="img" aria-label="鞋柜 · 弧形" data-set="shoePhotos" data-src="shoe-assets/1d9df0bd1431f916.webp" style="background-image:url(shoe-assets/1d9df0bd1431f916.webp)"></div>
 <div class="stillImage space space8 corner corner2" role="img" aria-label="鞋柜 · 45°斜切" data-set="shoePhotos" data-src="shoe-assets/b3f79f194f6edd97.webp" style="background-image:url(shoe-assets/b3f79f194f6edd97.webp)"></div>
 <div class="stillImage space space8 flowers corner corner0" role="img" aria-label="鞋柜 · 直角 · 三板装饰" data-set="shoePhotos" data-src="shoe-assets/723832910c8c3f6e.webp" style="background-image:url(shoe-assets/723832910c8c3f6e.webp)"></div>
 <div class="stillImage space space8 flowers corner corner1" role="img" aria-label="鞋柜 · 弧形 · 三板装饰" data-set="shoePhotos" data-src="shoe-assets/69c3c8a7a39f7fb0.webp" style="background-image:url(shoe-assets/69c3c8a7a39f7fb0.webp)"></div>
 <div class="stillImage space space8 flowers corner corner2" role="img" aria-label="鞋柜 · 45°斜切 · 三板装饰" data-set="shoePhotos" data-src="shoe-assets/75794c4820496321.webp" style="background-image:url(shoe-assets/75794c4820496321.webp)"></div>
+<div class="stillImage space space8 corner corner3" role="img" aria-label="鞋柜 · 直角全门" data-set="shoePhotos" data-src="shoe-assets/46414a0a93c33a9e.webp" style="background-image:url(shoe-assets/46414a0a93c33a9e.webp)"></div>
 </div>
 </div>
 <div class="stillCaption tvOnly">电视柜效果图 · 可切换方案，向下滚动查看尺寸图</div>
@@ -369,7 +384,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <div class="stillRow " role="group" aria-label="电视柜整组安装方式"><label for="stillFloor0">悬空</label><label for="stillFloor1">落地</label></div>
 <div class="stillRow overall" role="group" aria-label="顶部储物"><label for="stillUpper0">无顶柜</label><label for="stillUpper1">有顶柜</label></div>
 </div>
-<div class="stillRow houseOnly corners" role="group" aria-label="鞋柜与餐边柜转角"><label for="stillCorner0">直角</label><label for="stillCorner1">弧形</label><label for="stillCorner2">45°斜切</label></div>
+<div class="stillRow houseOnly corners" role="group" aria-label="鞋柜与餐边柜转角"><label for="stillCorner0">直角</label><label for="stillCorner1">弧形</label><label for="stillCorner2">45°斜切</label><label for="stillCorner3">全门</label></div>
 <div class="stillRow houseOnly corners" role="group" aria-label="转角用途"><label for="stillStorage">多层收纳</label><label for="stillDecor">三板装饰</label></div>
 <div class="stillRow houseOnly" role="group" aria-label="空间视角"><label for="stillSpace5">全屋鸟瞰</label><label for="stillSpace4">户型俯视</label><label for="stillSpace3">客餐全景</label></div>
 </section>
@@ -418,6 +433,7 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <noscript><style>nav,.tools,#hint,canvas{display:none}header{justify-content:center}</style></noscript>
 <main>
 <input id="s0" name="corner" type="radio" value="0"><input id="s1" name="corner" type="radio" value="1" checked><input id="s2" name="corner" type="radio" value="2">
+<input id="s3" name="corner" type="radio" value="3">
 <input id="storageMode" name="cornerUse" type="radio" checked><input id="decorMode" name="cornerUse" type="radio">
 <header>
 <div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 34V10L20 2l17 8v24l-17 8zm0-24 17 8 17-8M20 18v24M3 22l17 8 17-8"/><path stroke="#b18149" d="m8 19 8 3.8m8 0 8-3.8"/></svg><div><h1>玄关与餐边柜</h1><div class="sub">鞋柜 1300 × 450　·　餐边柜暂定 1600 × 400 mm</div></div></div>
@@ -446,8 +462,15 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <img id="pic54" loading="lazy" decoding="async" data-src="shoe-assets/b2567d80aab41327.webp" alt="45°斜切 · 餐厅全景 · 三板装饰">
 <img id="pic56" loading="lazy" decoding="async" data-src="shoe-assets/e43a2fa85299b82d.webp" alt="45°斜切 · 底部鞋托 · 三板装饰">
 <img id="pic57" loading="lazy" decoding="async" data-src="shoe-assets/a749d6e660a73bc3.webp" alt="45°斜切 · 电箱检修 · 三板装饰">
+</div>
+<div class="album a3"><img loading="lazy" decoding="async" id="pic60" src="shoe-assets/ea623c94ff7e8c25.webp" alt="直角全门 · 整体效果">
+<img id="pic62" data-src="shoe-assets/d930d4fad2d05f54.webp" alt="直角全门 · 鞋柜内部">
+<img id="pic63" data-src="shoe-assets/2f288d1f5c2d747f.webp" alt="直角全门 · 餐边柜内部">
+<img id="pic64" data-src="shoe-assets/62a5fcbd0855f0fb.webp" alt="直角全门 · 餐厅全景">
+<img id="pic66" data-src="shoe-assets/e396f8c7c95ca180.webp" alt="直角全门 · 底部鞋托">
+<img id="pic67" data-src="shoe-assets/b8fcd7a6625f3fa0.webp" alt="直角全门 · 电箱检修">
 </div><canvas id="scene" aria-label="一体柜三维模型"></canvas><div id="toast" role="status"></div></div>
-<footer><div id="hint">切换转角查看效果</div><div class="switcher" role="group" aria-label="转角形状"><label for="s0"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v14H3Z M4 10h16 M14 5v14"/></svg>直角</label><label for="s1"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v5a9 9 0 0 1-9 9Z M4 10h17 M12 10v9"/></svg>弧形</label><label for="s2" title="等腰直角三角形切角"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v5l-9 9H3Z M4 10h17 M12 10v9"/></svg>45° 斜切</label></div><div class="cornerUse" role="group" aria-label="转角用途"><label for="storageMode"><svg viewBox="0 0 24 24"><path d="M4 3v18M20 3v18M4 5h16M4 12h16M4 19h16"/></svg>多层收纳</label><label for="decorMode"><svg viewBox="0 0 24 24"><path d="M6 14h12l-2 7H8zM12 14v-4C6 10 4 7 4 4c5 0 8 2 8 6Zm0 1c0-6 4-9 8-9 0 5-3 8-8 8"/></svg>三板装饰</label></div></footer>
+<footer><div id="hint">切换转角查看效果</div><div class="switcher" role="group" aria-label="转角形状"><label for="s0"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v14H3Z M4 10h16 M14 5v14"/></svg>直角</label><label for="s1"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v5a9 9 0 0 1-9 9Z M4 10h17 M12 10v9"/></svg>弧形</label><label for="s2" title="等腰直角三角形切角"><svg viewBox="0 0 24 24"><path d="M3 19V5h18v5l-9 9H3Z M4 10h17 M12 10v9"/></svg>45° 斜切</label><label for="s3" title="直角全门 · 鞋柜正面开门"><svg viewBox="0 0 24 24"><path d="M3 21V3h18v18H3Z M3 9h18 M3 14h18 M12 3v6 M12 14v7"/></svg>全门</label></div><div class="cornerUse" role="group" aria-label="转角用途"><label for="storageMode"><svg viewBox="0 0 24 24"><path d="M4 3v18M20 3v18M4 5h16M4 12h16M4 19h16"/></svg>多层收纳</label><label for="decorMode"><svg viewBox="0 0 24 24"><path d="M6 14h12l-2 7H8zM12 14v-4C6 10 4 7 4 4c5 0 8 2 8 6Zm0 1c0-6 4-9 8-9 0 5-3 8-8 8"/></svg>三板装饰</label></div></footer>
 <div class="tools"><button id="home" class="pill" title="恢复当前视角" aria-label="恢复当前视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button><button id="display" class="pill" title="切换图片或 3D" aria-label="切换图片或 3D"><span>3D</span></button></div>
 </main>
 <div id="book" hidden role="dialog" aria-labelledby="bookTitle" aria-modal="true">
@@ -463,6 +486,11 @@ body.tvReady #roomTV:checked~#tvWall,body.tvReady #roomHouse:checked~#tvWall{dis
 <noscript><div class="static"><h2>弧形 R240 · 多层收纳</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p><details open><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="整体俯视与转角放样" src="shoe-assets/3fa81fa1787d2c7a.webp"></details><details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="鞋柜立面与层板" src="shoe-assets/40f87281e327ec31.webp"></details><details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="餐边柜立面与层板" src="shoe-assets/8980d02dda96a488.webp"></details></div></noscript>
 <noscript><div class="static"><h2>弧形 R240 · 三板装饰</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p><details><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="整体俯视与转角放样" src="shoe-assets/3c49917f89a15ba8.webp"></details><details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="鞋柜立面与层板" src="shoe-assets/39cb9362bce9ef8d.webp"></details><details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="餐边柜立面与层板" src="shoe-assets/a9c350f44c8c6d67.webp"></details></div></noscript>
 <noscript><div class="static tvSheet"><details><summary>无电视柜 · 双层沙发吊柜</summary><p>左接餐边柜，右到墙。宽 4500 × 深 400 × 高 840 mm，每层净高 393 mm。柜底离地 1500 mm，按模型坐高 528 mm，坐面到柜底仅 972 mm。后仰可能碰头，需现场放样试坐并复核承重与防坠。</p><img loading="lazy" decoding="async" alt="沙发上方双层通长吊柜" src="shoe-assets/c411b15ce2798d5c.webp"><img loading="lazy" decoding="async" alt="仅壁挂电视" src="shoe-assets/c38e9e8e25fa7a4b.webp"></details><h2>客餐厅俯视与电视墙 · 默认方案</h2><p>双玻璃 · 悬空 · 无顶柜，主卧门侧留空 1000 mm。长按图片保存。</p><img loading="lazy" decoding="async" alt="过道净宽与餐桌试排" src="shoe-assets/29e0f6ecf9a94aeb.webp"><img loading="lazy" decoding="async" alt="电视墙立面与尺寸" src="shoe-assets/f361c2ae80b035e6.webp"></div></noscript>
+<noscript><div class="static fullSheet"><h2>直角全门 · 鞋柜正面开门</h2><p>点标题展开，长按图片保存。单位 mm，板厚 18。</p>
+<details><summary>A01　整体俯视与转角放样</summary><img loading="lazy" decoding="async" alt="直角全门 · 整体俯视与转角放样" src="shoe-assets/7a66c58905db7fd0.webp"></details>
+<details><summary>A02　鞋柜立面与层板</summary><img loading="lazy" decoding="async" alt="直角全门 · 鞋柜立面与层板" src="shoe-assets/d078d86e3af6557f.webp"></details>
+<details><summary>A03　餐边柜立面与层板</summary><img loading="lazy" decoding="async" alt="直角全门 · 餐边柜立面与层板" src="shoe-assets/055fb2c8c7336702.webp"></details>
+</div></noscript>
 <script>/*
 The MIT License
 
@@ -493,12 +521,30 @@ THE SOFTWARE.
 'use strict';
 const $=id=>document.getElementById(id),clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
 const sheets=['整体俯视与转角放样','鞋柜立面与层板','餐边柜立面与层板'];
-const shapes=['直角','弧形','45°斜切'],canvas=$('scene');
+const shapes=['直角','弧形','45°斜切','全门'],canvas=$('scene');
 $('openDrawings').append(' '+sheets.length);
 const state={style:Number(document.querySelector('[name=corner]:checked').value),view:0};
-const isDecor=()=>$('decorMode').checked;
-const cornerUseName=()=>isDecor()?'三板装饰':'多层收纳';
-const cornerKey=()=>state.style+(isDecor()?shapes.length:0);
+const fullStyle=3,cornerTop=6,cornerBottom=7,rackDoors=8;
+const isFull=()=>state.style===fullStyle;
+const isDecor=()=>!isFull()&&$('decorMode').checked;
+const cornerUseName=()=>isFull()?'鞋柜正面开门':isDecor()?'三板装饰':'多层收纳';
+const cornerKey=()=>isFull()?6:state.style+(isDecor()?3:0);
+function selectCorner(style,controls){
+ if(style===state.style)return;
+ state.style=style;
+ controls.doors[cornerTop]=isFull()&&controls.doors[0]&&state.view!==7;
+ controls.doors[cornerBottom]=isFull()&&controls.doors[1];
+ controls.doors[rackDoors]=isFull()&&Boolean(controls.tray||controls.doors[1]);
+}
+function toggleFront(controls,action,travel){
+ if(action==='tray'){
+  controls.tray=controls.tray?0:travel;
+  if(isFull())controls.doors[rackDoors]=true;
+ }else{
+  controls.doors[action]=!controls.doors[action];
+  if(action===rackDoors&&!controls.doors[action])controls.tray=0;
+ }
+}
 let model,live=false,frame=0,timer,entryImages=false,entryFailed=false;
 function notify(text){clearTimeout(timer);$('toast').textContent=text;$('toast').classList.add('on');timer=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 function drawSoon(){if(live&&!frame)frame=requestAnimationFrame(now=>{frame=0;if(!canvas.clientWidth)return;try{model.render(now)}catch(error){photos()}})}
@@ -543,13 +589,14 @@ const gripSections=[
  [grip.wall,18,grip.height-grip.wall,grip.height],
  [18-grip.wall,18,grip.height-grip.lip,grip.height-grip.wall]
 ];
-const rackLayouts=[0,radius,inset].map(returnWidth=>{
+const rackLayouts=[0,radius,inset,0].map((returnWidth,style)=>{
  const width=1300-returnWidth,side=width-18,clear=side-30;
- return {width,side,clear,borrowed:width-900,tray:clear-18,center:30+clear/2,returnWidth};
+ const center=30+clear/2;
+ return {width,side,clear,borrowed:width-900,tray:style===fullStyle?1210:clear-18,trayCenter:style===fullStyle?665:center,center,returnWidth};
 });
 const cornerOutline=style=>{
  const points=[[900,0],[1300,0]];
- if(style===0)points.push([1300,450]);
+ if(style===0||style===fullStyle)points.push([1300,450]);
  if(style===1)for(let step=0;step<=36;step++){
   const angle=step*Math.PI/72;
   points.push([1300-radius+radius*Math.cos(angle),450-radius+radius*Math.sin(angle)]);
@@ -839,7 +886,8 @@ const trayFront=makePickArea(trolley,-500,500,0,177,196);
 trayOpening.userData.pull=trayFront.userData.pull=true;
 function fitRack(layout){
  const {center,clear,tray}=layout;
- fixedShelf.position.x=trolley.position.x=lowerGlow.position.x=floorLed.position.x=center;
+ fixedShelf.position.x=lowerGlow.position.x=floorLed.position.x=center;
+ trolley.position.x=layout.trayCenter;
  slopingBoard.scale.x=lowerGlow.scale.x=clear/1000;
  floorLed.scale.x=(clear-52)/1000;
  shoeTray.scale.x=tray/1000;
@@ -853,9 +901,9 @@ function fitRack(layout){
 }
 const doorShade=veil(shadedMap([[0,'#55453328'],[.08,'#5c493024'],[.45,'#58493710'],[.95,'#65412c03'],[1,'#684a3300']],true));
 const doorGradient=veil(shadedMap([[0,'#41250900'],[.55,'#57391b03'],[1,'#522f1119']]));
-function addDoor(parent,left,base,top,index){
- const sign=left?1:-1,hinge=group(parent,left?34:859,base,450),height=top-base,width=left?414:407;
- if(left)board(parent,outer,0,30,base+overhang,top,432,450,1);
+function addDoor(parent,left,base,top,index,pivot=left?34:859,width=left?414:407){
+ const sign=left?1:-1,hinge=group(parent,pivot,base,450),height=top-base;
+ if(left)board(parent,outer,0,30,index===rackDoors?0:base+overhang,top,432,450,1);
  box(hinge,finishes[0][left?0:1],sign*width/2,height/2,-9,width,height,18,2);
  if(left)plane(hinge,doorShade,sign*width/2,height/2,.15,width-3,height-3);
  plane(hinge,doorGradient,sign*width/2,height/2,.3,width-3,height-3);
@@ -1334,11 +1382,11 @@ for(const [parent,low,high] of [[plinth,448,962],[crown,openBay.ceiling,2350]]){
 const worktop=group(world);
 board(worktop,lightOak,0,900,962,980,0,450);
 board(worktop,lightOak,900,1300,962,980,-1600,0);
-const profiles=[0,1,2].map(style=>{
+const profiles=rackLayouts.map((layout,style)=>{
  const lower=group(plinth),upper=group(crown),cap=group(worktop),middle=group(niche);
- const layout=rackLayouts[style];
+ const full=style===fullStyle;
  backing(lower,30,layout.side,0,430,19,honey);
- board(lower,layout.returnWidth?oak:outer,layout.side,layout.width,0,430,0,450,1);
+ board(lower,full?finishes[0][1]:layout.returnWidth?oak:outer,layout.side,layout.width,0,430,0,full?430:450,1);
  for(const depth of [50,390])box(lower,'#9b8064',layout.center,418,depth,layout.clear,24,30,1);
  const outline=cornerOutline(style);
  if(layout.returnWidth){
@@ -1352,12 +1400,22 @@ const profiles=[0,1,2].map(style=>{
   smallPair.scale.setScalar(.66);
   for(const side of [-1,1])sneaker(smallPair,side,'#d5bc9e','#ac8161');
  }
- slab(lower,grain,[[30,0],...outline.slice(1,-1),[870,450],[870,420],[30,420]],430,18);
+ if(full){
+  for(const [part,base,top,pair] of [[upper,upperEdge,2348,cornerTop],[lower,lowerEdge,958,cornerBottom]]){
+   board(part,finishes[0][1],1282,1300,base+overhang,pair===cornerTop?2350:962,22,430,1);
+   addDoor(part,false,base,top,pair,1298,396);
+   makePickArea(part,902,1298,base,top,450).userData.doorPair=pair;
+  }
+  board(lower,grain,30,1282,430,448,0,420,1);
+  addDoor(lower,true,10,416,rackDoors,34,630);
+  addDoor(lower,false,10,416,rackDoors,1298,630);
+  makePickArea(lower,34,1298,177,416,450).userData.doorPair=rackDoors;
+ }else slab(lower,grain,[[30,0],...outline.slice(1,-1),[870,450],[870,420],[30,420]],430,18);
  for(const level of [628,808,962,openBay.ceiling,...upperShelves,2332]){
   const parent=level===962?cap:level<openBay.ceiling?lower:upper;
-  const points=cornerOutline(style);
+  const points=full&&level!==962?[[900,22],[1282,22],[1282,420],[900,420]]:cornerOutline(style);
   const surface=level===962?lightOak:grain;
-  if(level!==962){points[0]=[900,22];points[1]=[1300,22]}
+  if(!full&&level!==962){points[0]=[900,22];points[1]=[1300,22]}
   const panel=slab(parent,surface,points,level,18);
   if(level===628||level===808||upperShelves.includes(level))storageParts.push(panel);
  }
@@ -1424,13 +1482,17 @@ function render(now,instant=false){
   drawSoon();return value+Math.sign(goal-value)*step;
  }
  if(instant){swing=0;slide=0;angles.fill(0)}
- swing=approach(swing,state.entry&&!angles[0]&&!angles[1]&&!slide?1:0);
+ if(isFull()&&slide&&state.tray)angles[rackDoors]=1;
+ swing=approach(swing,state.entry&&!angles[0]&&!angles[1]&&!angles.slice(cornerTop).some(Boolean)&&!slide?1:0);
  if(swing!==+state.entry)drawSoon();
- slide=approach(slide,swing?0:state.tray/510);
  pull=approach(pull,+state.drawer);chairShift=approach(chairShift,+state.chair);
  for(const pair of angles.keys()){
-  angles[pair]=approach(angles[pair],state.doors[pair]&&(pair>=2||!swing)?1:0);
+  const hold=pair===rackDoors&&isFull()&&slide>0;
+  const requested=state.doors[pair]&&(!swing||(pair>=2&&pair<cornerTop));
+  angles[pair]=approach(angles[pair],hold||requested?1:0);
  }
+ slide=approach(slide,!swing&&(!isFull()||angles[rackDoors]===1)?state.tray/510:0);
+ if(!slide&&!state.doors[rackDoors]&&angles[rackDoors])drawSoon();
  rotateDoors(doors,angles);
  entryLeaf.rotation.y=-swing*Math.PI/2;sweep.visible=state.entry;
  wallSlice.visible=wallOutline.visible=state.entry||wall;
@@ -1454,7 +1516,8 @@ function render(now,instant=false){
  wallSwitch.position.x=wall?0:30;
  removable.visible=view!==7;
  const extents=shots[view][2];
- const [left,right,back,frontEdge,bottom,top]=extents;
+ const [left,right,back,front,bottom,top]=extents;
+ const frontEdge=isFull()&&(view===2||view===6)?1080:front;
  const center=vec((left+right)/2,(bottom+top)/2,(back+frontEdge)/2);
  const yaw=state.yaw*rad,pitch=state.pitch*rad;
  const horizontal=vec(Math.cos(yaw),0,-Math.sin(yaw));
@@ -1516,6 +1579,7 @@ function entryAssembly(style){
  const sideboard=copyPart(dining,assembly);
  for(const part of [cabinet,worktop,wallSwitch,panel])copyPart(part,assembly);
  assembly.userData.sideboardOnly=only=>{for(const child of assembly.children)child.visible=!only||child===sideboard};
+ const rollingTray=slides.find(slide=>slide.action==='tray');
  assembly.userData.animateDoors=(immediate,controls)=>{
   let moving=false;
   function advance(value,goal,step){
@@ -1523,16 +1587,18 @@ function entryAssembly(style){
    moving=true;return value+Math.sign(goal-value)*step;
   }
   for(const pair of progress.keys()){
-   progress[pair]=advance(progress[pair],Number(controls.doors[pair]),.08);
+   const hold=!immediate&&style===fullStyle&&pair===rackDoors&&rollingTray.offset>0;
+   progress[pair]=advance(progress[pair],Number(hold||controls.doors[pair]),.08);
   }
   rotateDoors(leaves,progress);
   for(const slide of slides){
-   const goal=slide.action==='tray'?controls.tray:310*Number(controls[slide.action]);
+   const travel=style===fullStyle&&progress[rackDoors]!==1?0:controls.tray;
+   const goal=slide.action==='tray'?travel:310*Number(controls[slide.action]);
    slide.offset=advance(slide.offset,goal,26);
    slide.item.position.z=slide.start+slide.offset;
    if(slide.action==='tray')for(const wheel of rollers)wheel.rotation.x=slide.offset/20;
   }
-  return moving;
+  return moving||(!controls.doors[rackDoors]&&progress[rackDoors]>0);
  };
  return assembly;
 }
@@ -1549,13 +1615,14 @@ function refresh(renderNeeded=true){
  $('display').title=live?'切换图片模式':'启用 3D';
  $('views').value=state.view;$('viewName').textContent=$('views').selectedOptions[0].text;
  $('s'+state.style).checked=true;
- const selected=$(`pic${state.view===8?state.style:cornerKey()}${state.view}`);
+ const selected=$(`pic${state.view===8?(isFull()?0:state.style):cornerKey()}${state.view}`);
+ document.querySelectorAll('.album').forEach(album=>album.style.display=selected?.parentElement===album?'block':'none');
  document.querySelectorAll('.album img').forEach(image=>image.style.display=image===selected?'block':'none');
  if(!live&&selected){
   selected.loading='eager';
   if(selected.dataset.src&&!selected.hasAttribute('src'))selected.src=selected.dataset.src;
  }
- const shapeNote=['直角 · 保留完整台面','弧形 · R240 mm',`45° 斜切 · 两边各退 ${inset} mm`][state.style];
+ const shapeNote=['直角 · 保留完整台面','弧形 · R240 mm',`45° 斜切 · 两边各退 ${inset} mm`,'直角全门 · 中间两层贯通'][state.style];
  const rack=rackLayouts[state.style];
  const spanNote=rack.returnWidth?`鞋架 ${rack.width} ＋ ${isDecor()?'装饰格':'双层开放格'} ${rack.returnWidth} mm`:'底部两层 1300 mm · 右侧板收口';
  const hints=['点门板、抽面或开口即可开合 · 拖动旋转',null,'上下柜独立双开 · 点门扇或柜内收起','点门板、抽面或开口 · 左右抽屉独立抽拉','轻点过道侧餐椅或抽屉试用',null,`斜板 ${rack.clear} · 鞋托 ${rack.tray} mm · 点按移出或收回`,'检修时上门保持打开 · 电箱防护与净空由电工确认','电箱内嵌 350 × 950 mm · 原墙不含柜体'];
@@ -1563,12 +1630,19 @@ function refresh(renderNeeded=true){
  if(state.view===0)$('hint').textContent=live?'下层 400 · 上口 250 mm · 点门板开合，拖动旋转':'双层开放格 · 下层 400 / 上口 250 mm';
  if(state.view===3)$('hint').textContent='下层 400 mm · 饭煲收纳，使用前移至无遮挡台面';
  if(isDecor()&&[0,2,3].includes(state.view))$('hint').textContent='三板装饰 · 中层板贯通，台面上净高 400 mm';
+ if(isFull()&&state.view===0)$('hint').textContent='直角全门 · 转角和底部朝鞋柜开门，中间两层贯通';
+ if(isFull()&&[2,6].includes(state.view))$('hint').textContent=live?'点底门双开 · 点鞋托拉出，关门时自动收回':'底门双开 · 斜板 1252 mm，带轮鞋托 1210 mm';
  if(!live&&state.view===4)$('hint').textContent='餐厅参考图 · 椅后留缝 0 mm，试算见全屋过道尺寸';
  if(renderNeeded)drawSoon();
 }
 function view(index){
  if(![...$('views').options].some(item=>Number(item.value)===index))return;
- Object.assign(state,{view:index,doors:[index===2||index===7,index===2,index===3,index===3,index===3,index===3],entry:false,drawer:index===3,rightDrawer:index===3,tray:index===6?510:0,chair:false});
+ const doors=Array(rackDoors+1).fill(false);
+ if(index===2){doors.fill(true,0,2);if(isFull())doors.fill(true,cornerTop)}
+ if(index===3)doors.fill(true,2,cornerTop);
+ if(index===6&&isFull())doors[rackDoors]=true;
+ if(index===7)doors[0]=true;
+ Object.assign(state,{view:index,doors,entry:false,drawer:index===3,rightDrawer:index===3,tray:index===6?510:0,chair:false});
  if(model){model.focus();if(live)try{model.render(performance.now(),true)}catch(error){photos()}}refresh();
 }
 function photos(){cancelAnimationFrame(frame);frame=0;live=false;entryFailed=!entryImages;refresh()}
@@ -1585,17 +1659,17 @@ canvas.addEventListener('webglcontextrestored',()=>{entryFailed=false;requestAni
 $('display').onclick=()=>{entryImages=live;if(entryImages)photos();else{start();if(!live)notify('3D 加载失败，请用系统浏览器打开')}};
 $('home').onclick=()=>{model.focus();drawSoon()};
 $('views').onchange=event=>view(Number(event.target.value));
-for(const radio of document.querySelectorAll('[name=corner]'))radio.onchange=()=>{state.style=Number(radio.value);refresh()};
+for(const radio of document.querySelectorAll('[name=corner]'))radio.onchange=()=>{selectCorner(Number(radio.value),state);refresh()};
 for(const radio of document.querySelectorAll('[name=cornerUse]'))radio.onchange=()=>refresh();
 function interact(event){
  const bounds=canvas.getBoundingClientRect(),hit=model.pick(event.clientX-bounds.left,event.clientY-bounds.top);
  if(!hit)return;
- if(hit.entrance){state.entry=!state.entry;state.tray=0;state.doors.fill(false,0,2)}
+ if(hit.entrance){state.entry=!state.entry;state.tray=0;state.doors.fill(false,0,2).fill(false,cornerTop)}
  if(hit.doorPair!==undefined&&!(state.view===7&&hit.doorPair===0)){
-  if(hit.doorPair<2)state.entry=false;
-  state.doors[hit.doorPair]=!state.doors[hit.doorPair];
+  if(hit.doorPair<2||hit.doorPair>=cornerTop)state.entry=false;
+  toggleFront(state,hit.doorPair);
  }
- if(hit.pull){state.entry=false;state.tray=state.tray?0:state.view===6?510:320}
+ if(hit.pull){state.entry=false;toggleFront(state,'tray',state.view===6?510:320)}
  if(hit.drawer)state[hit.drawer]=!state[hit.drawer];
  if(hit.chair)state.chair=!state.chair;
  drawSoon();
@@ -1654,6 +1728,7 @@ canvas.onwheel=event=>{event.preventDefault();state.zoom=clamp(state.zoom*Math.e
 function resize(){if(model&&live){if(model.resize()!==false)drawSoon()}else if(!entryFailed&&!entryImages)start()}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
 const pageCode=index=>'A0'+(index+1);
+const sheetPlan=()=>isFull()?'直角全门':'弧形R240';
 function diagram(index){
  const display=isDecor(),upperCorner=display?[openBay.ceiling,2332]:[openBay.ceiling,...upperShelves,2332];
  const lowerCorner=display?[430,962]:[430,628,808,962];
@@ -1692,7 +1767,7 @@ function diagram(index){
   return {across,level,block,mark,horizontal,vertical};
  }
 
- const rack=rackLayouts[1];
+ const full=isFull(),rack=rackLayouts[full?fullStyle:1];
  function title(text,left,top){
   rect(left,top-11,5,22,wood);label(text,left+17,top,24,ink,'left',650);
  }
@@ -1720,14 +1795,16 @@ function diagram(index){
  function footprint(left,top,scale){
   const across=value=>left+value*scale,down=value=>top+value*scale;
   pen.beginPath();pen.moveTo(left,top);pen.lineTo(across(400),top);
-  pen.arc(across(160),down(210),radius*scale,0,Math.PI/2);pen.lineTo(left,down(450));pen.closePath();
+  if(full)pen.lineTo(across(400),down(450));
+  else pen.arc(across(160),down(210),radius*scale,0,Math.PI/2);
+  pen.lineTo(left,down(450));pen.closePath();
   pen.fillStyle=oakTint;pen.fill();pen.strokeStyle=edge;pen.lineWidth=2;pen.stroke();
   return {across,down};
  }
  rect(0,0,1100,1540,white);rect(44,38,102,74,ink);label(pageCode(index),95,75,34,white,'center',700);
  label(sheets[index],166,60,36,ink,'left',700);
  label(['正面 1300　·　侧向总进深 2050　·　高 2350','正面 1300 × 含门深 450 × 高 2350','暂长 1600 × 含门深 400 × 高 2350'][index],166,101,22,muted,'left');
- label('R240 · '+cornerUseName(),1056,58,28,blue,'right',700);label('单位 mm   /   板厚 18',1056,99,21,ink,'right');
+ label(full?sheetPlan():'R240 · '+cornerUseName(),1056,58,28,blue,'right',700);label('单位 mm   /   板厚 18',1056,99,21,ink,'right');
  stroke(44,134,1056,134,ink,2);
  if(index===0){
   const scale=.216,across=value=>110+scale*value,down=value=>570+scale*value;
@@ -1741,7 +1818,7 @@ function diagram(index){
   vertical(0,0,450,-42);
   label('鞋柜',across(450),down(185),27);label('A02',across(450),down(326),21,blue);
   pen.save();pen.translate(across(1100),down(-800));pen.rotate(-Math.PI/2);label('餐边柜   A03',0,0,26);pen.restore();
-  label('R240',across(1085),down(165),19,amber);
+  label(full?'直角':'R240',across(1085),down(165),19,amber);
   part(55,-65,350,65,amber,amber);stroke(across(230),down(-65),across(230),485,amber);label('墙内电箱',across(230),461,21,amber);
   const hinge=down(1410);stroke(110,down(510),110,hinge,muted,3,[7,5]);stroke(110,hinge,across(900),hinge,blue,7);disc(110,hinge,6,blue);
   pen.beginPath();pen.arc(110,hinge,900*scale,-Math.PI/2,0);pen.setLineDash([7,5]);pen.lineWidth=1.8;pen.strokeStyle='#87a89e';pen.stroke();pen.setLineDash([]);
@@ -1757,13 +1834,21 @@ function diagram(index){
   title('转角台面放样',511,696);
   const detail=footprint(781,737,.49),centerX=detail.across(160),centerY=detail.down(210);
   dimension(781,737,977,737,-38,400);dimension(977,detail.down(450),977,737,46,450);
-  stroke(centerX,737,centerX,detail.down(450),blue,1.6,[6,5]);stroke(781,centerY,977,centerY,blue,1.6,[6,5]);
-  stroke(centerX,centerY,centerX+83.16,centerY+83.16,amber,2.2);disc(centerX,centerY,4,amber);
-  label('R240',920,865,20,amber);label('O',centerX-17,centerY-17,19,amber);label('原点',792,757,18,blue,'left');
-  for(const [xx,yy] of [[781,737],[977,centerY],[centerX,detail.down(450)]])disc(xx,yy,4,blue);
-  for(const [line,text] of ['左上为原点，右 X、下 Y','圆心 O（160，210）','切点（400，210）','　　 （160，450）','前直段 160，侧直段 210','中层板同 R240，前退 4'].entries())label(text,511,760+line*38,20,line===1?amber:ink,'left',550,249);
+  if(full){
+   rect(781,detail.down(432),196,18*.49,blue);
+   label('转角 400 × 450',879,805,21);label('↓ 鞋柜正面',879,892,22,blue);
+   for(const [line,text] of ['直角台面，不倒圆','上、下角门向鞋柜开','右铰，门宽 396','餐边柜侧为固定板','底门对开，单扇宽 630','中层板 400 × 446'].entries())label(text,511,760+line*38,20,line===1?amber:ink,'left',550,249);
+  }else{
+   stroke(centerX,737,centerX,detail.down(450),blue,1.6,[6,5]);stroke(781,centerY,977,centerY,blue,1.6,[6,5]);
+   stroke(centerX,centerY,centerX+83.16,centerY+83.16,amber,2.2);disc(centerX,centerY,4,amber);
+   label('R240',920,865,20,amber);label('O',centerX-17,centerY-17,19,amber);label('原点',792,757,18,blue,'left');
+   for(const [xx,yy] of [[781,737],[977,centerY],[centerX,detail.down(450)]])disc(xx,yy,4,blue);
+   for(const [line,text] of ['左上为原点，右 X、下 Y','圆心 O（160，210）','切点（400，210）','　　 （160，450）','前直段 160，侧直段 210','中层板同 R240，前退 4'].entries())label(text,511,760+line*38,20,line===1?amber:ink,'left',550,249);
+  }
   stroke(44,998,1056,998,'#ccdcd6');title('柜体分段与拼接',44,1030);
-  rowTable(1060,[['位置','宽 × 深 × 高','定位与做法'],['鞋柜主段','900 × 450 × 2350','正墙左端起量；底部主鞋架延至 1060。'],['转角共用段','400 × 450 × 2350','只计一次；中间置物区打通，前侧不设立柱。'],['餐边柜','1600 × 400 × 2350','不含转角；沿侧墙量，底部封板落地。'],['连续台面','厚 18，顶 +980','底 +962，柜底 +1658，门下沿 +1648。']],[196,291,525],48);
+  rowTable(1060,[['位置','宽 × 深 × 高','定位与做法'],['鞋柜主段','900 × 450 × 2350',`正墙左端起量；底部主鞋架延至 ${rack.width}。`],['转角共用段','400 × 450 × 2350','只计一次；中间置物区打通，前侧不设立柱。'],['餐边柜','1600 × 400 × 2350','不含转角；沿侧墙量，底部封板落地。'],['连续台面','厚 18，顶 +980','底 +962，柜底 +1658，门下沿 +1648。']],[196,291,525],48);
+  if(full)notes([['双层开放格','下净 400，层板 +1380～1398，上净 260、入口 250。中层通至餐边柜，两翼深 400。'],['开门净空','底门外摆约 630，先关入户门再开底门，双门开足再拉托。按实物复核铰链、门套和地面间隙。'],['安装条件','通宽层板支撑、转角托架、吊装及防倾覆须现场核算。电箱墙不得预设可钻孔。']]);
+  else
   notes([['用柜净空','下净 400，层板 +1380～1398，上净 260、入口 250。关门拉鞋托，开餐柜前移椅。'],['中层转角',display?'三板底标高 +430 / +1380 / +1658，台面另计。中层板接通两侧，转角包络 400 × 446。':'两侧板深 400；转角包络 400 × 446，圆心 (160,206)，切点 (400,206)、(160,446)。'],['安装条件','转角托架、上柜吊装、满载挠度与防倾覆须现场核算。电箱墙不得预设可钻孔。']]);
  }else{
   const shoe=index===1,width=shoe?1300:1600,scale=.252,base=846;
@@ -1787,7 +1872,7 @@ function diagram(index){
   function door(start,end,bottom,top,grip=false){
    face.block(start,bottom,end-start,top-bottom,white);
    if(grip)face.block(start,top-36,end-start,36,mint);
-   else face.block(start,bottom,end-start,overhang,blue,null);
+   else if(bottom!==10)face.block(start,bottom,end-start,overhang,blue,null);
    face.mark(end-start,(start+end)/2,(bottom+top)/2,22);
   }
   function stack(start,span,heights,tone=fog){
@@ -1806,24 +1891,47 @@ function diagram(index){
     for(const [low,high] of [[448,962],[upperFloor,2332]])view.block(900,low,400,high-low,oakTint);
     for(const low of [...lowerCorner.slice(0,-1),...upperCorner])view.block(900,low,400,18,wood);
     view.block(30,0,rack.clear,430,fog);view.block(rack.side,0,18,430,wood);
-    view.block(39,40,rack.tray,18,wood);view.block(30,177,rack.clear,18,wood);
+    view.block(rack.trayCenter-rack.tray/2,40,rack.tray,18,wood);view.block(30,177,rack.clear,18,wood);
+    if(full){
+     for(const [low,high] of [[430,962],[openBay.ceiling,2350]])view.block(1282,low,18,high-low,wood);
+     continue;
+    }
     view.block(rack.width,0,240,430,oakTint);
     for(const low of (display?[0]:[0,177]))view.block(rack.width,low,240,18,wood);
    }
    for(const [start,end] of [[34,448],[452,859]])for(const [bottom,top] of [[lowerEdge,958],[upperEdge,2348]])door(start,end,bottom,top);
-   face.mark(display?'装饰格':'弧形格',1100,2009,21);face.mark(display?'装饰格':'弧形格',1100,730,21);
-   face.mark('固定斜板 10°',535,304,21);face.mark('带轮鞋托',535,115,20);
-   if(display)face.mark('花盆',1180,221,18);else{face.mark('角格',1180,310,18);face.mark('角格',1180,98,18)}
-   face.horizontal(0,1060,0,34);face.horizontal(1060,1300,0,34);
+   if(full){
+    door(902,1298,upperEdge,2348);door(902,1298,lowerEdge,958);
+    door(34,664,10,416);door(668,1298,10,416);
+    face.horizontal(0,1300,0,34,'底门对开 · 缝 4');
+   }else{
+    face.mark(display?'装饰格':'弧形格',1100,2009,21);face.mark(display?'装饰格':'弧形格',1100,730,21);
+    face.mark('固定斜板 10°',535,304,21);face.mark('带轮鞋托',535,115,20);
+    if(display)face.mark('花盆',1180,221,18);else{face.mark('角格',1180,310,18);face.mark('角格',1180,98,18)}
+    face.horizontal(0,1060,0,34);face.horizontal(1060,1300,0,34);
+   }
    inner.block(441,upperFloor,18,2332-upperFloor,wood);stack(30,411,[openBay.ceiling,serviceShelf,2332],clay);stack(459,423,[openBay.ceiling,...shoeShelves,2332]);
    inner.mark('电箱',235,2265,17,amber);
-   for(const [start,span] of [[30,411],[459,423],[900,400]])inner.horizontal(start,start+span,2350,-37);
-   stack(30,852,[430,628,808,962]);stack(900,400,lowerCorner,oakTint);stack(900,400,upperCorner,oakTint);
-   inner.mark('板宽 1012',535,304,21);inner.mark('托宽 994',535,115,20);if(display)inner.mark('412',1180,221,18,blue);else{inner.mark('235',1180,310,18,blue);inner.mark('159',1180,98,18,blue)}
-   inner.horizontal(30,1042,0,34,'净宽 1012');inner.horizontal(1060,1300,0,34,240);
-   label('下柜净宽 852  /  左收口 30，右板 18',804,918,20,muted);
-   label('门高 700、538  /  均下挂 10',282,918,20,muted);
-   rowTable(947,[['板件','宽 × 深，厚 18','板底标高','做法与净空'],['上左底板 / 中隔','411 × 373 / 269','+1658 / 1995','左上无背板，两板可移'],['上右固定层板','423 × 393','+2006 / 2169','底板 441 × 407，底 +1658'],['下柜固定层板','852 × 392','+628 / 808','无中柱；承托板底 +430'],display?['装饰格上段','400 × 428 最大','+1658，顶板 +2332','净高 656，不设内隔板']:['转角上段','400 × 428 最大','+1658 / 1890 / 2111','右深 188；顶板底 +2332'],display?['装饰下段 / 底格','宽 400 / 240','+430 / +0','净高 514 / 412，不设隔板']:['转角下段 / 底格','400 / 240 × 428','+628、808 / +0、177','后衬 22；底格两板固定'],['固定斜板','1012 × 约 366 斜长','面前 +195，后约 +258','外低 10°，距墙 50～410'],['带轮整托','994 × 392','+40，托面 +58','每侧留 9，拉出 320 可移走']],[210,233,251,318],45);
+   const cornerSpan=full?382:400;
+   for(const [start,span] of [[30,411],[459,423],[900,cornerSpan]])inner.horizontal(start,start+span,2350,-37);
+   stack(30,852,[430,628,808,962]);stack(900,cornerSpan,lowerCorner,oakTint);stack(900,cornerSpan,upperCorner,oakTint);
+   if(full){
+    inner.mark('斜板 1252',656,304,21);inner.mark('鞋托 1210',665,115,20);
+    inner.horizontal(30,1282,0,34,'净宽 1252');
+    label('主段净宽 852 / 转角净宽 382',804,918,20,muted);
+    label('上门高 700、下门高 538，均下挂 10',282,918,20,muted);
+   }else{
+    inner.mark('板宽 1012',535,304,21);inner.mark('托宽 994',535,115,20);if(display)inner.mark('412',1180,221,18,blue);else{inner.mark('235',1180,310,18,blue);inner.mark('159',1180,98,18,blue)}
+    inner.horizontal(30,1042,0,34,'净宽 1012');inner.horizontal(1060,1300,0,34,240);
+    label('下柜净宽 852  /  左收口 30，右板 18',804,918,20,muted);
+    label('门高 700、538  /  均下挂 10',282,918,20,muted);
+   }
+   rowTable(947,[['板件','宽 × 深，厚 18','板底标高','做法与净空'],['上左底板 / 中隔','411 × 373 / 269','+1658 / 1995','左上无背板，两板可移'],['上右固定层板','423 × 393','+2006 / 2169','底板 441 × 407，底 +1658'],['下柜固定层板','852 × 392','+628 / 808','无中柱；承托板底 +430'],...(full?[
+    ['转角上、下层板','382 × 398','+1890、2111 / +628、808','后衬 22，右侧板厚 18'],
+    ['转角门 · 右铰','396 × 700 / 538','+1648 / +420','横向 902～1298，正面开'],
+    ['固定斜板 / 鞋托','1252 × 366 / 1210 × 392','前 +195，后 +258 / 面 +58','外低 10°；鞋托左起 60'],
+    ['底门 · 双开','630 × 406，两扇','+10～416，按压开启','横向 34～664 / 668～1298']
+   ]:[display?['装饰格上段','400 × 428 最大','+1658，顶板 +2332','净高 656，不设内隔板']:['转角上段','400 × 428 最大','+1658 / 1890 / 2111','右深 188；顶板底 +2332'],display?['装饰下段 / 底格','宽 400 / 240','+430 / +0','净高 514 / 412，不设隔板']:['转角下段 / 底格','400 / 240 × 428','+628、808 / +0、177','后衬 22；底格两板固定'],['固定斜板','1012 × 约 366 斜长','面前 +195，后约 +258','外低 10°，距墙 50～410'],['带轮整托','994 × 392','+40，托面 +58','每侧留 9，拉出 320 可移走']])],[210,233,251,318],45);
    notes([['门板定位','上门 +1648～2348，下门 +420～958；左起 34，中缝 4。中层板深 400，距墙 46～446。'],['开关定位','开关 172 × 85，底 +1295，距后墙 135。中层板左让 60，宽 351 可拆 + 459 固定。'],['电箱检修','箱左 55，350 × 950，底 +1350。层板左段、+1330～1658 饰片及两板可拆；防护及净空由电工复核。']]);
   }else{
    for(const view of [face,inner]){
@@ -1904,12 +2012,14 @@ function showSheet(index){
  $('paper').scrollLeft=$('paper').scrollTop=0;
  if(page)drawing.src=page.url;else drawing.removeAttribute('src');
  $('single').disabled=!page;
- $('sheetInfo').textContent=page?'点图放大 · 长按图片可保存 · 图纸固定为弧形':'正在生成图纸…';
+ $('sheetInfo').textContent=page?'点图放大 · 长按图片可保存 · '+sheetPlan():'正在生成图纸…';
 }
 const files=()=>pages.map(page=>new File([page.blob],page.name,{type:'image/png'}));
 async function openBook(){
  const token=++generation;
- $('bookTitle').firstChild.textContent='弧形尺寸图 · '+cornerUseName();
+ $('bookTitle').firstChild.textContent=isFull()?'直角全门尺寸图':'弧形尺寸图 · '+cornerUseName();
+ $('bookTitle').querySelector('small').textContent=isFull()?'鞋柜正面开门 · 板厚 18 mm':'R240 · 板厚 18 mm';
+ $('sheetTabs').setAttribute('aria-label','查看'+sheetPlan()+'图纸');
  $('share').hidden=true;$('zip').disabled=true;
  modalState(true);showSheet(0);
  try{
@@ -1919,7 +2029,7 @@ async function openBook(){
    sheet.width=sheet.height=1;
    if(token!==generation)return;
    if(!blob)throw Error('PNG');
-   pages.push({name:`${pageCode(index)}-${title}-弧形R240-${cornerUseName()}.png`,blob,url:URL.createObjectURL(blob)});
+   pages.push({name:`${pageCode(index)}-${title}-${sheetPlan()}-${cornerUseName()}.png`,blob,url:URL.createObjectURL(blob)});
    if(index===selectedSheet)showSheet(index);
   }
   $('zip').disabled=false;
@@ -1933,7 +2043,7 @@ $('zip').onclick=async()=>{
  try{
   const content=await Promise.all(pages.map(async page=>({name:page.name,bytes:new Uint8Array(await page.blob.arrayBuffer())})));
   if(token!==generation)return;
-  const url=URL.createObjectURL(packageDrawings(content));download(url,`玄关与餐边柜-弧形R240-${cornerUseName()}-尺寸图3张.zip`);setTimeout(()=>URL.revokeObjectURL(url),60000);
+  const url=URL.createObjectURL(packageDrawings(content));download(url,`玄关与餐边柜-${sheetPlan()}-${cornerUseName()}-尺寸图3张.zip`);setTimeout(()=>URL.revokeObjectURL(url),60000);
  }catch(error){if(token===generation)$('sheetInfo').textContent='打包失败，请长按图片保存'}
  finally{if(token===generation)$('zip').disabled=false}
 };
@@ -2003,11 +2113,10 @@ const limit=(value,min,max)=>Math.min(max,Math.max(min,value));
 let model,enabled=false,frame=0,manualImage=false,awaitingSize=false;
 const homeButton=find('tvHome'),house=find('roomHouse'),televisionTab=find('roomTV'),entryTab=find('roomEntry');
 const houseViews=[...document.querySelectorAll('#roomFocus button,#tvSpaces [data-view]')];
-const entryControls={doors:Array(6).fill(false),drawer:false,rightDrawer:false,tray:0};
+const entryControls={doors:Array(rackDoors+1).fill(false),drawer:false,rightDrawer:false,tray:0};
 function operateEntry(action){
- if(action==='tray')entryControls.tray=entryControls.tray?0:320;
- else if(action==='drawer'||action==='rightDrawer')entryControls[action]=!entryControls[action];
- else entryControls.doors[action]=!entryControls.doors[action];
+ if(action==='drawer'||action==='rightDrawer')entryControls[action]=!entryControls[action];
+ else toggleFront(entryControls,action,320);
  schedule();
 }
 const active=()=>televisionTab.checked||house.checked;
@@ -3025,7 +3134,7 @@ const cornerControls=find('roomCorners');
 document.querySelectorAll('main .switcher label').forEach((source,index)=>{
  const button=document.createElement('button');
  button.innerHTML=source.innerHTML;
- button.onclick=()=>{state.style=index;sync()};
+ button.onclick=()=>{selectCorner(index,entryControls);sync()};
  cornerControls.append(button);
 });
 const roomUse=find('roomUse');
@@ -3058,7 +3167,8 @@ function sync(prepare=false){
  find('tvEnds').hidden=spatial?option.view!==6:[equipmentView,baseView].includes(option.view);
  stage.classList.toggle('spatial',spatial);
  find('roomPlans').hidden=sofa||(spatial&&option.view!==6);
- roomUse.hidden=cornerControls.hidden=!spatial||![7,8].includes(option.view);
+ cornerControls.hidden=!spatial||![7,8].includes(option.view);
+ roomUse.hidden=cornerControls.hidden||isFull();
  if(spatial){
   [...cornerControls.children].forEach((button,index)=>button.setAttribute('aria-pressed',index===option.corner));
   [...roomUse.children].forEach((button,index)=>button.setAttribute('aria-pressed',index===Number(isDecor())));
@@ -3149,7 +3259,7 @@ function switchSpace(){
  }else if(!house.checked&&cabinetView){
   if(state.view!==7){
    Object.assign(state,{...entryControls,doors:entryControls.doors.slice()});
-   if(state.doors[0]||state.doors[1]||state.tray)state.entry=false;
+   if(state.doors[0]||state.doors[1]||state.doors.slice(cornerTop).some(Boolean)||state.tray)state.entry=false;
   }
   option.view=cabinetView.view;
   if(cabinetView.sofa!==sofaPlan.active||cabinetView.reverse!==sofaPlan.reverse){option.view=0;restore()}
